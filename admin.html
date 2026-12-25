@@ -388,6 +388,29 @@ const WORKER_SECRET = "my_super_secret_password_123";
   function bindDeleteButtons(container){ container.querySelectorAll('.review-delete').forEach(btn => { btn.onclick = () => container.querySelector(`.review-card[data-uid="${btn.dataset.uid}"]`).remove(); }); }
   document.getElementById('addReviewBtn').addEventListener('click', () => { reviewSeq++; reviewsListEl.insertAdjacentHTML('beforeend', reviewCardHTML({rating:5}, reviewSeq)); bindDeleteButtons(reviewsListEl); });
 
+
+
+// Get today's date as YYYY-MM-DD in local time
+function todayISO(daysAgo = 0) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - (parseInt(daysAgo, 10) || 0));
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+// Calculate daysAgo from a YYYY-MM-DD string
+function calcDaysAgo(dateStr) {
+  if (!dateStr) return 0;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const matchDate = new Date(y, m - 1, d);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((today - matchDate) / 86400000));
+}
+
   async function loadReviews(){
     try{
       const res = await fetch(`${WORKER_URL}?bucket=reviews`);
@@ -417,7 +440,8 @@ const WORKER_SECRET = "my_super_secret_password_123";
     return `<div class="review-card" data-uid="${uid}">
       <div class="review-card-head"><span>Result</span><button type="button" class="review-delete" data-uid="${uid}">Delete</button></div>
       <div class="review-row">
-        <div class="field"><label>Days ago</label><input class="vip-daysago" type="number" min="0" value="${r.daysAgo??1}"></div>
+        <div class="field"><label>Match date</label><input class="vip-date" type="date" value="${escapeAttr(r.date || todayISO(r.daysAgo ?? 1))}"></div>
+
         <div class="field"><label>League</label><input class="vip-league" type="text" value="${escapeAttr(r.league||'')}"></div>
       </div>
       <div class="review-row">
@@ -439,6 +463,7 @@ const WORKER_SECRET = "my_super_secret_password_123";
       </select></div>
     </div>`;
   }
+
   function renderVipHistory(list){ vipListEl.innerHTML = ""; list.forEach(r => { vipSeq++; vipListEl.insertAdjacentHTML('beforeend', vipCardHTML(r, vipSeq)); }); bindDeleteButtons(vipListEl); }
   document.getElementById('addVipBtn').addEventListener('click', () => { vipSeq++; vipListEl.insertAdjacentHTML('afterbegin', vipCardHTML({daysAgo:1, result:'win'}, vipSeq)); bindDeleteButtons(vipListEl); });
   
@@ -454,11 +479,21 @@ const WORKER_SECRET = "my_super_secret_password_123";
   }
   document.getElementById('saveVipBtn').addEventListener('click', async () => {
     const statusEl = document.getElementById('vipStatus');
-    const payload = Array.from(vipListEl.querySelectorAll('.review-card')).map(card => ({
-      daysAgo: parseInt(card.querySelector('.vip-daysago').value, 10) || 0, league: card.querySelector('.vip-league').value.trim(), time: card.querySelector('.vip-time').value.trim(),
-      home: card.querySelector('.vip-home').value.trim(), away: card.querySelector('.vip-away').value.trim(), pick: card.querySelector('.vip-pick').value.trim(),
-      odds: card.querySelector('.vip-odds').value.trim(), score: card.querySelector('.vip-score').value.trim(), result: card.querySelector('.vip-result').value
-    }));
+    const payload = Array.from(vipListEl.querySelectorAll('.review-card')).map(card => {
+      const dateVal = card.querySelector('.vip-date').value || todayISO(0);
+      return {
+        date: dateVal,
+        daysAgo: calcDaysAgo(dateVal),
+        league: card.querySelector('.vip-league').value.trim(),
+        time: card.querySelector('.vip-time').value.trim(),
+        home: card.querySelector('.vip-home').value.trim(),
+        away: card.querySelector('.vip-away').value.trim(),
+        pick: card.querySelector('.vip-pick').value.trim(),
+        odds: card.querySelector('.vip-odds').value.trim(),
+        score: card.querySelector('.vip-score').value.trim(),
+        result: card.querySelector('.vip-result').value
+      };
+    });
     statusEl.textContent = "Saving…"; statusEl.className = "status";
     try{
       const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bucket: "vip", password: WORKER_SECRET, data: payload }) });
@@ -490,7 +525,8 @@ const WORKER_SECRET = "my_super_secret_password_123";
     return `<div class="review-card" data-uid="${uid}">
       <div class="review-card-head"><span>Settled result</span><button type="button" class="review-delete" data-uid="${uid}">Delete</button></div>
       <div class="review-row">
-        <div class="field"><label>Days ago</label><input class="fs-daysago" type="number" min="1" value="${r.daysAgo??1}"></div>
+        <div class="field"><label>Match date</label><input class="fs-date" type="date" value="${escapeAttr(r.date || todayISO(r.daysAgo ?? 1))}"></div>
+
         <div class="field"><label>League</label><input class="fs-league" type="text" value="${escapeAttr(r.league||'')}"></div>
       </div>
       <div class="review-row">
@@ -538,11 +574,21 @@ const WORKER_SECRET = "my_super_secret_password_123";
       league: card.querySelector('.fl-league').value.trim(), time: card.querySelector('.fl-time').value.trim(),
       pick: card.querySelector('.fl-pick').value.trim(), odds: card.querySelector('.fl-odds').value.trim()
     }));
-    const settledPayload = Array.from(freeSettledEl.querySelectorAll('.review-card')).map(card => ({
-      daysAgo: parseInt(card.querySelector('.fs-daysago').value, 10) || 1, league: card.querySelector('.fs-league').value.trim(), time: card.querySelector('.fs-time').value.trim(),
-      home: card.querySelector('.fs-home').value.trim(), away: card.querySelector('.fs-away').value.trim(), pick: card.querySelector('.fs-pick').value.trim(),
-      odds: card.querySelector('.fs-odds').value.trim(), score: card.querySelector('.fs-score').value.trim(), result: card.querySelector('.fs-result').value
-    }));
+    const settledPayload = Array.from(freeSettledEl.querySelectorAll('.review-card')).map(card => {
+      const dateVal = card.querySelector('.fs-date').value || todayISO(1);
+      return {
+        date: dateVal,
+        daysAgo: Math.max(1, calcDaysAgo(dateVal)),
+        league: card.querySelector('.fs-league').value.trim(),
+        time: card.querySelector('.fs-time').value.trim(),
+        home: card.querySelector('.fs-home').value.trim(),
+        away: card.querySelector('.fs-away').value.trim(),
+        pick: card.querySelector('.fs-pick').value.trim(),
+        odds: card.querySelector('.fs-odds').value.trim(),
+        score: card.querySelector('.fs-score').value.trim(),
+        result: card.querySelector('.fs-result').value
+      };
+    });
     const payload = [...livePayload, ...settledPayload];
     statusEl.textContent = "Saving…"; statusEl.className = "status";
     try{
