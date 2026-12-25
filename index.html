@@ -1953,9 +1953,23 @@ function applyWinRate(){
   }
   window.SureTipsRender.daysAgoToDate = daysAgoToDate;
 
+  function getLiveDaysAgo(item){
+    if(!item || !item.date) return (item && item.daysAgo) ? item.daysAgo : 0;
+    const [y, m, d] = item.date.split('-').map(Number);
+    const matchDate = new Date(y, m - 1, d);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.round((today - matchDate) / 86400000));
+  }
+  window.SureTipsRender.getLiveDaysAgo = getLiveDaysAgo;
+
  // VIP results (live-fetched, falls back to hardcoded VIP_HISTORY_FALLBACK)
   (async function renderVipResults(){
-    const VIP_HISTORY = await fetchWorkerBucket('vip', VIP_HISTORY_FALLBACK);
+    const rawFree = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
+  const getLiveDaysAgo = window.SureTipsRender.getLiveDaysAgo;
+  const FREE_PICKS = rawFree.map(p => (
+    p.date ? { ...p, daysAgo: Math.max(1, getLiveDaysAgo(p)) } : p
+  ));
 
     let lastDate = null, vipHTML = '';
     VIP_HISTORY.forEach(m => {
