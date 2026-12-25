@@ -1965,11 +1965,8 @@ function applyWinRate(){
 
  // VIP results (live-fetched, falls back to hardcoded VIP_HISTORY_FALLBACK)
   (async function renderVipResults(){
-    const rawFree = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
-  const getLiveDaysAgo = window.SureTipsRender.getLiveDaysAgo;
-  const FREE_PICKS = rawFree.map(p => (
-    p.date ? { ...p, daysAgo: Math.max(1, getLiveDaysAgo(p)) } : p
-  ));
+    const rawVip = await fetchWorkerBucket('vip', VIP_HISTORY_FALLBACK);
+    const VIP_HISTORY = rawVip.map(m => ({ ...m, daysAgo: getLiveDaysAgo(m) }));
 
     let lastDate = null, vipHTML = '';
     VIP_HISTORY.forEach(m => {
@@ -2190,7 +2187,11 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
 
   
   
-  const FREE_PICKS = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
+  const rawFree = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
+  const getLiveDaysAgo = window.SureTipsRender.getLiveDaysAgo;
+  const FREE_PICKS = rawFree.map(p => (
+    p.date ? { ...p, daysAgo: Math.max(1, getLiveDaysAgo(p)) } : p
+  ));
   
   const todayPicks = FREE_PICKS.filter(p => p.daysAgo === 0);
   const pastPicks = FREE_PICKS.filter(p => p.daysAgo > 0);
