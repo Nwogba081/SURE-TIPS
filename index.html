@@ -38,12 +38,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-  /* ============================================================
-     SURETIPS — DESIGN TOKENS (unchanged from the mobile build)
-     Palette:  #0A0E1A base / #2A0E61→#7C3AED→#F59E0B card gradient
-     Type:     Sora (display) / Inter (body) / JetBrains Mono (data)
-     Signature: the live-form marquee under the hero
-     ============================================================ */
   :root{
     --bg:        #0a0e1a;
     --bg-soft:   #0d1226;
@@ -72,18 +66,12 @@
   *{ box-sizing: border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; -webkit-tap-highlight-color: transparent; }
   a, button, input, textarea{ -webkit-tap-highlight-color: transparent; }
-  body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.5;
-  }
+  body{ background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.5; }
   img,svg{ display:block; max-width:100%; }
   button{ font-family:inherit; border:none; background:none; color:inherit; cursor:pointer; }
   a{ color:inherit; text-decoration:none; }
   ul{ list-style:none; }
   h1,h2,h3,h4{ font-family: var(--font-display); }
-
   :focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:6px; }
 
   @media (prefers-reduced-motion: reduce){
@@ -93,13 +81,7 @@
   .container{ max-width:1200px; margin:0 auto; padding:0 32px; }
   @media (max-width:640px){ .container{ padding:0 20px; } }
 
-  /* ---------- Site header / top nav ---------- */
-  .site-header{
-    position: sticky; top:0; z-index: 100;
-    background: rgba(10,14,26,0.88);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
+  .site-header{ position: sticky; top:0; z-index: 100; background: rgba(10,14,26,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:24px; }
   .brand{ font-family: var(--font-display); font-weight:800; font-size:1.3rem; letter-spacing:0.02em; flex-shrink:0; }
   .brand .accent{ color: var(--gold); }
@@ -108,35 +90,13 @@
   .nav-link:hover{ color: var(--text); }
   .nav-link.active{ color: var(--text); background: var(--surface); }
   .nav-right{ display:flex; align-items:center; gap:14px; }
-  .topbar-stat{
-    display:flex; align-items:center; gap:6px;
-    font-family: var(--font-mono); font-weight:600; font-size:0.82rem;
-    color: var(--win);
-    background: rgba(52,211,153,0.1);
-    border: 1px solid rgba(52,211,153,0.3);
-    padding: 6px 10px; border-radius: 999px; white-space:nowrap;
-  }
+  .topbar-stat{ display:flex; align-items:center; gap:6px; font-family: var(--font-mono); font-weight:600; font-size:0.82rem; color: var(--win); background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); padding: 6px 10px; border-radius: 999px; white-space:nowrap; }
   .topbar-stat small{ color: var(--text-dim); font-weight:500; font-family: var(--font-body); }
   .nav-cta{ padding:10px 20px; white-space:nowrap; }
 
-  /* ---------- Win-rate popover (taps off the header badge) ---------- */
   .stat-trigger-wrap{ position:relative; }
-  .stat-popover{
-    position:absolute; top:calc(100% + 12px); right:0;
-    width:230px;
-    background: var(--surface-2); border:1px solid var(--line); border-radius: var(--radius-md);
-    padding:14px 16px; box-shadow: var(--shadow);
-    opacity:0; pointer-events:none;
-    transform: translateY(-6px);
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index:150;
-  }
-  .stat-popover::before{
-    content:""; position:absolute; top:-6px; right:22px;
-    width:11px; height:11px; background: var(--surface-2);
-    border-left:1px solid var(--line); border-top:1px solid var(--line);
-    transform: rotate(45deg);
-  }
+  .stat-popover{ position:absolute; top:calc(100% + 12px); right:0; width:230px; background: var(--surface-2); border:1px solid var(--line); border-radius: var(--radius-md); padding:14px 16px; box-shadow: var(--shadow); opacity:0; pointer-events:none; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease; z-index:150; }
+  .stat-popover::before{ content:""; position:absolute; top:-6px; right:22px; width:11px; height:11px; background: var(--surface-2); border-left:1px solid var(--line); border-top:1px solid var(--line); transform: rotate(45deg); }
   .stat-popover.open{ opacity:1; pointer-events:auto; transform:translateY(0); }
   .stat-popover p{ font-size:0.8rem; color: var(--text-dim); line-height:1.5; margin-bottom:10px; }
   .stat-popover p strong{ color: var(--gold); font-family: var(--font-mono); }
@@ -145,108 +105,44 @@
   @media (max-width:460px){ .stat-popover{ width:200px; } }
   .hamburger{ display:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:10px; flex-shrink:0; }
   .hamburger:hover{ background: var(--surface); }
-  .mobile-menu{
-    display:grid;
-    grid-template-rows: 0fr;
-    background: var(--bg-soft);
-    border-top: 1px solid transparent;
-    transition: grid-template-rows 0.32s ease, border-color 0.32s ease;
-  }
+  .mobile-menu{ display:grid; grid-template-rows: 0fr; background: var(--bg-soft); border-top: 1px solid transparent; transition: grid-template-rows 0.32s ease, border-color 0.32s ease; }
   .mobile-menu.open{ grid-template-rows: 1fr; border-top-color: var(--line); }
-  .mobile-menu-inner{
-    overflow:hidden; min-height:0;
-    display:flex; flex-direction:column; gap:2px;
-    padding: 0 20px;
-    opacity:0; transform: translateY(-6px);
-    transition: opacity 0.28s ease, transform 0.28s ease, padding 0.32s ease;
-  }
+  .mobile-menu-inner{ overflow:hidden; min-height:0; display:flex; flex-direction:column; gap:2px; padding: 0 20px; opacity:0; transform: translateY(-6px); transition: opacity 0.28s ease, transform 0.28s ease, padding 0.32s ease; }
   .mobile-menu.open .mobile-menu-inner{ opacity:1; transform:translateY(0); padding: 10px 20px 18px; }
   .mobile-menu .nav-link{ text-align:left; padding:12px 10px; }
   .mobile-menu .mobile-menu-cta{ flex:none; width:100%; margin-top:10px; }
-  
-  
-  .mobile-app-link{
-  display:flex; align-items:center; gap:8px;
-  color: var(--gold) !important;
-  font-weight:700;
-}
+  .mobile-app-link{ display:flex; align-items:center; gap:8px; color: var(--gold) !important; font-weight:700; }
 
-  @media (max-width:880px){
-    .nav-links{ display:none; }
-    .nav-cta{ display:none; }
-    .hamburger{ display:flex; }
-  }
-  @media (max-width:460px){
-    .topbar-stat small{ display:none; }
-  }
+  @media (max-width:880px){ .nav-links{ display:none; } .nav-cta{ display:none; } .hamburger{ display:flex; } }
+  @media (max-width:460px){ .topbar-stat small{ display:none; } }
 
-  /* ---------- Tabs ---------- */
   .tab{ display:none; }
   .tab.active{ display:block; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none; } }
 
   .eyebrow{ font-family: var(--font-display); font-weight:700; font-size:0.86rem; letter-spacing:0.16em; text-transform:uppercase; color: var(--gold); margin-bottom:12px; text-shadow: 0 2px 12px rgba(251,191,36,0.35); }
 
-  /* ---------- Hero (Home) ---------- */
-  .hero-section{
-    padding: 64px 0 48px;
-    background:
-      radial-gradient(120% 70% at 12% 0%, rgba(124,58,237,0.28), transparent 60%),
-      radial-gradient(90% 60% at 92% 15%, rgba(245,158,11,0.14), transparent 60%),
-      var(--bg);
-  }
-  /* ---------- Hand-drawn logo splash (sits under the nav, above the headline) ---------- */
+  .hero-section{ padding: 64px 0 48px; background: radial-gradient(120% 70% at 12% 0%, rgba(124,58,237,0.28), transparent 60%), radial-gradient(90% 60% at 92% 15%, rgba(245,158,11,0.14), transparent 60%), var(--bg); }
   .logo-banner{ position:relative; display:flex; justify-content:center; align-items:center; padding: 22px 0 6px; }
-  .logo-banner .logo-glow{
-    position:absolute; width:min(70%, 420px); height:180px; border-radius:50%;
-    background: linear-gradient(120deg, var(--grad-a), var(--grad-b), var(--grad-c), var(--grad-b), var(--grad-a));
-    background-size: 300% 300%;
-    filter: blur(55px); opacity:0.65;
-    animation: glowMove 9s ease-in-out infinite;
-    z-index:0;
-  }
-  .logo-banner .wordmark{
-    position:relative; z-index:1;
-    font-family:'Permanent Marker', cursive;
-    font-weight:400;
-    font-size: clamp(2.3rem, 6vw, 3.8rem);
-    color:#fff;
-    letter-spacing:0.01em;
-    transform: rotate(-2deg);
-    text-shadow: 0 4px 20px rgba(0,0,0,0.45);
-  }
+  .logo-banner .logo-glow{ position:absolute; width:min(70%, 420px); height:180px; border-radius:50%; background: linear-gradient(120deg, var(--grad-a), var(--grad-b), var(--grad-c), var(--grad-b), var(--grad-a)); background-size: 300% 300%; filter: blur(55px); opacity:0.65; animation: glowMove 9s ease-in-out infinite; z-index:0; }
+  .logo-banner .wordmark{ position:relative; z-index:1; font-family:'Permanent Marker', cursive; font-weight:400; font-size: clamp(2.3rem, 6vw, 3.8rem); color:#fff; letter-spacing:0.01em; transform: rotate(-2deg); text-shadow: 0 4px 20px rgba(0,0,0,0.45); }
   .logo-banner .wordmark .accent{ color: var(--gold); }
-  @keyframes glowMove{
-    0%,100%{ background-position:0% 50%; }
-    50%{ background-position:100% 50%; }
-  }
+  @keyframes glowMove{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
 
   .hero-grid{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap:56px; align-items:center; }
-  @media (max-width:900px){
-    .hero-grid{ grid-template-columns:1fr; gap:36px; }
-    .hero-copy{ text-align:center; }
-    .hero-copy p{ margin-left:auto; margin-right:auto; }
-    .hero-stats{ justify-content:center; }
-    .hero-ctas{ margin-left:auto; margin-right:auto; }
-  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:36px; } .hero-copy{ text-align:center; } .hero-copy p{ margin-left:auto; margin-right:auto; } .hero-stats{ justify-content:center; } .hero-ctas{ margin-left:auto; margin-right:auto; } }
 
   .hero-copy h1{ font-size:2.7rem; font-weight:800; line-height:1.15; margin-bottom:16px; }
   @media (max-width:640px){ .hero-copy h1{ font-size:1.9rem; } }
   .hero-copy p{ color: var(--text-dim); font-size:1.05rem; max-width:520px; margin-bottom:26px; }
 
   .hero-stats{ display:flex; gap:14px; margin-bottom:28px; flex-wrap:wrap; }
-  .stat-block{
-    flex:1; min-width:140px; background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-md);
-    padding:14px 16px;
-  }
+  .stat-block{ flex:1; min-width:140px; background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-md); padding:14px 16px; }
   .stat-block .num{ font-family: var(--font-mono); font-weight:700; font-size:1.5rem; color: var(--gold); }
   .stat-block .label{ font-size:0.74rem; color: var(--text-mute); margin-top:3px; }
 
   .hero-ctas{ display:flex; gap:12px; max-width:420px; }
-  .btn{
-    flex:1; text-align:center; padding: 13px 18px; border-radius: 999px; font-weight:700; font-size:0.9rem;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
+  .btn{ flex:1; text-align:center; padding: 13px 18px; border-radius: 999px; font-weight:700; font-size:0.9rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .btn:active{ transform: scale(0.97); }
   .btn-primary{ background: linear-gradient(135deg, var(--grad-b), var(--grad-c)); color:#1a1206; box-shadow: 0 8px 20px -8px rgba(245,158,11,0.55); }
   .btn-ghost{ background: var(--surface); border:1px solid var(--line); color: var(--text); }
@@ -254,39 +150,15 @@
   .hero-spotlight{ position:relative; }
   .spotlight-label{ font-family: var(--font-mono); font-size:0.76rem; text-transform:uppercase; letter-spacing:0.1em; color: var(--gold); margin-bottom:12px; text-align:center; }
 
-  /* ---------- Merged member-avatar social proof strip ----------
-     Sits directly under the "What our members are saying" label,
-     above the testimonial carousel. Overlapping circular avatars
-     (reusing the same testimonial photos) plus a running total —
-     a stat, not a pitch, so there's no CTA copy riding along with it. */
-  .avatar-proof{
-    display:flex; align-items:center; justify-content:center; gap:12px;
-    margin-bottom:14px; flex-wrap:wrap;
-  }
+  .avatar-proof{ display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
   .avatar-proof-stack{ display:flex; align-items:center; }
-  .avatar-proof-stack img{
-    width:34px; height:34px; border-radius:50%; object-fit:cover;
-    background:#fff; border:2px solid var(--bg);
-    box-shadow: 0 2px 8px -2px rgba(0,0,0,0.5);
-    margin-left:-10px;
-  }
+  .avatar-proof-stack img{ width:34px; height:34px; border-radius:50%; object-fit:cover; background:#fff; border:2px solid var(--bg); box-shadow: 0 2px 8px -2px rgba(0,0,0,0.5); margin-left:-10px; }
   .avatar-proof-stack img:first-child{ margin-left:0; }
-  .avatar-proof-more{
-    width:34px; height:34px; border-radius:50%; margin-left:-10px;
-    background: var(--surface-2); border:2px solid var(--bg);
-    display:flex; align-items:center; justify-content:center;
-    font-family: var(--font-mono); font-weight:700; font-size:0.62rem; color: var(--text-dim);
-  }
+  .avatar-proof-more{ width:34px; height:34px; border-radius:50%; margin-left:-10px; background: var(--surface-2); border:2px solid var(--bg); display:flex; align-items:center; justify-content:center; font-family: var(--font-mono); font-weight:700; font-size:0.62rem; color: var(--text-dim); }
   .avatar-proof-count{ font-family: var(--font-mono); font-size:0.8rem; color: var(--text-dim); white-space:nowrap; }
   .avatar-proof-count strong{ color: var(--text); font-weight:700; }
 
-  /* ---------- Signature element: live-form marquee (full-bleed) ---------- */
-  .ticker{
-    position:relative; overflow:hidden; width:100%;
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    background: var(--bg-soft);
-    padding: 12px 0;
-  }
+  .ticker{ position:relative; overflow:hidden; width:100%; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background: var(--bg-soft); padding: 12px 0; }
   .ticker::before, .ticker::after{ content:""; position:absolute; top:0; bottom:0; width:64px; z-index:2; }
   .ticker::before{ left:0; background: linear-gradient(90deg, var(--bg-soft), transparent); }
   .ticker::after{ right:0; background: linear-gradient(270deg, var(--bg-soft), transparent); }
@@ -300,20 +172,8 @@
   .section-head h2{ font-size:1.3rem; font-weight:700; }
   .section-head .sub{ font-size:0.8rem; color: var(--text-mute); }
 
-  /* ---------- Match cards (gradient, from the reference screenshot) ---------- */
-  .match-card{
-    border-radius: var(--radius-lg);
-    padding: 18px 18px 16px;
-    background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 55%, var(--grad-c));
-    box-shadow: var(--shadow);
-    position:relative; overflow:hidden;
-    transition: transform .2s ease;
-  }
-  .match-card::after{
-    content:""; position:absolute; inset:0;
-    background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%);
-    pointer-events:none;
-  }
+  .match-card{ border-radius: var(--radius-lg); padding: 18px 18px 16px; background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 55%, var(--grad-c)); box-shadow: var(--shadow); position:relative; overflow:hidden; transition: transform .2s ease; }
+  .match-card::after{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%); pointer-events:none; }
   .match-row-top{ display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; margin-bottom:12px; position:relative; z-index:1; }
   .league{ font-weight:600; color:#fff; opacity:0.92; }
   .kickoff{ font-family: var(--font-mono); background: rgba(0,0,0,0.28); padding:3px 8px; border-radius:6px; }
@@ -330,96 +190,32 @@
 
   .date-heading{ font-family: var(--font-mono); font-size:0.74rem; color: var(--text-mute); text-transform:uppercase; letter-spacing:0.08em; margin: 4px 0 2px; }
 
-  /* ---------- Skeleton loading state for prediction cards (Featured
-     Matches + today's Free Predictions) — shown before the live
-     TheSportsDB/Wikipedia lookup resolves. Flat surface colour + shimmer
-     instead of the gradient, so it reads as "loading" not "a real pick". ---------- */
-  .match-card.skeleton-card{
-    background: var(--surface);
-    border: 1px solid var(--line);
-    pointer-events: none;
-  }
+  .match-card.skeleton-card{ background: var(--surface); border: 1px solid var(--line); pointer-events: none; }
   .match-card.skeleton-card::after{ display:none; }
   .skeleton-teams-row{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-  .skeleton-line{
-    display:inline-block; border-radius:6px;
-    background: linear-gradient(90deg, var(--surface-2) 25%, rgba(255,255,255,0.08) 37%, var(--surface-2) 63%);
-    background-size: 400% 100%;
-    animation: skeletonShimmer 1.4s ease-in-out infinite;
-  }
+  .skeleton-line{ display:inline-block; border-radius:6px; background: linear-gradient(90deg, var(--surface-2) 25%, rgba(255,255,255,0.08) 37%, var(--surface-2) 63%); background-size: 400% 100%; animation: skeletonShimmer 1.4s ease-in-out infinite; }
   .skeleton-badge{ width:22px; height:22px; border-radius:50%; flex-shrink:0; }
-  @keyframes skeletonShimmer{
-    0%{ background-position: 200% 0; }
-    100%{ background-position: -200% 0; }
-  }
+  @keyframes skeletonShimmer{ 0%{ background-position: 200% 0; } 100%{ background-position: -200% 0; } }
 
-  /* ---------- Spotlight carousel (member testimonials, auto-rotating) ----------
-     Height is set dynamically by JS to fit whichever testimonial is longest
-     (see measureAndSetCarouselHeight), so no quote gets clipped. min-height
-     here is just the pre-JS / no-JS fallback. ---------- */
-  .spot-carousel{
-    position:relative;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 24px 60px -16px rgba(124,58,237,0.55);
-    min-height: 300px;
-    overflow: hidden; /* clip so an off-screen slide can never widen the viewport */
-    isolation: isolate;
-    transition: height 0.25s ease;
-  }
-  @media (max-width:480px){
-    .spot-carousel{ min-height: 272px; }
-  }
-  .spot-slide{
-    position:absolute; inset:0; /* every slide, active or not, fills the carousel — height never collapses */
-    width:100%;
-    border-radius: var(--radius-lg);
-    padding: 20px 20px 18px;
-    background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 55%, var(--grad-c));
-    opacity:0; transform: translateX(16px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-    pointer-events:none;
-    display:flex; flex-direction:column;
-    box-sizing: border-box;
-  }
-  .spot-slide::after{
-    content:""; position:absolute; inset:0; border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%);
-    pointer-events:none;
-  }
-  .spot-slide.is-active{
-    opacity:1; transform: translateX(0);
-    pointer-events:auto;
-    z-index:1;
-  }
-
-  /* ---------- Testimonial slide layout ---------- */
+  .spot-carousel{ position:relative; border-radius: var(--radius-lg); box-shadow: 0 24px 60px -16px rgba(124,58,237,0.55); min-height: 300px; overflow: hidden; isolation: isolate; transition: height 0.25s ease; }
+  @media (max-width:480px){ .spot-carousel{ min-height: 272px; } }
+  .spot-slide{ position:absolute; inset:0; width:100%; border-radius: var(--radius-lg); padding: 20px 20px 18px; background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 55%, var(--grad-c)); opacity:0; transform: translateX(16px); transition: opacity 0.45s ease, transform 0.45s ease; pointer-events:none; display:flex; flex-direction:column; box-sizing: border-box; }
+  .spot-slide::after{ content:""; position:absolute; inset:0; border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%); pointer-events:none; }
+  .spot-slide.is-active{ opacity:1; transform: translateX(0); pointer-events:auto; z-index:1; }
   .spot-quote-mark{ position:relative; z-index:1; font-family: var(--font-display); font-size:2.4rem; line-height:1; color:rgba(255,255,255,0.35); margin-bottom:2px; }
-  .spot-quote-text{
-    position:relative; z-index:1;
-    font-size:1rem; font-weight:500; color:#fff; line-height:1.5;
-    flex:1;
-  }
-  @media (max-width:480px){
-    .spot-quote-text{ font-size:0.92rem; }
-  }
+  .spot-quote-text{ position:relative; z-index:1; font-size:1rem; font-weight:500; color:#fff; line-height:1.5; flex:1; }
+  @media (max-width:480px){ .spot-quote-text{ font-size:0.92rem; } }
   .spot-stars{ position:relative; z-index:1; display:flex; gap:3px; margin-bottom:10px; color: var(--gold); }
   .spot-stars svg{ width:15px; height:15px; }
   .spot-reviewer{ position:relative; z-index:1; display:flex; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.18); }
-  .spot-reviewer img{
-    width:46px; height:46px; border-radius:50%; object-fit:cover;
-    background:#fff; border:2px solid rgba(255,255,255,0.6);
-    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5);
-    flex-shrink:0;
-  }
+  .spot-reviewer img{ width:46px; height:46px; border-radius:50%; object-fit:cover; background:#fff; border:2px solid rgba(255,255,255,0.6); box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5); flex-shrink:0; }
   .spot-reviewer-info{ min-width:0; }
   .spot-reviewer-name{ font-family: var(--font-display); font-weight:700; font-size:0.92rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .spot-reviewer-meta{ font-family: var(--font-mono); font-size:0.72rem; color:rgba(255,255,255,0.75); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-
   .spot-dots{ display:flex; justify-content:center; gap:6px; margin-top:14px; }
   .spot-dots button{ width:7px; height:7px; border-radius:50%; background: rgba(255,255,255,0.25); transition: background .2s ease, transform .2s ease; }
   .spot-dots button.is-active{ background: var(--gold); transform: scale(1.25); }
 
-  /* ---------- Content + sidebar grid ---------- */
   .page-grid{ display:grid; grid-template-columns: 2fr 1fr; gap:32px; padding: 40px 0 72px; }
   @media (max-width:900px){ .page-grid{ grid-template-columns:1fr; } .sidebar{ order:2; } }
   .matches-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:16px; align-items:start; }
@@ -438,9 +234,6 @@
   .mini-stats .cell.loss .num{ color: var(--loss); }
   .mini-stats .cell .label{ font-size:0.68rem; color: var(--text-mute); margin-top:3px; }
 
-  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip-pill{ font-size:0.78rem; font-weight:600; color: var(--text-dim); background: var(--surface-2); border:1px solid var(--line); padding:7px 13px; border-radius:999px; }
-
   .benefits-list{ display:flex; flex-direction:column; gap:11px; font-size:0.86rem; color: var(--text-dim); }
   .benefits-list li{ padding-left:22px; position:relative; }
   .benefits-list li::before{ content:"✓"; position:absolute; left:0; color: var(--win); font-weight:700; }
@@ -454,39 +247,26 @@
 
   .community-panel .support-btn{ padding:12px; margin-bottom:10px; }
   .community-panel .support-btn:last-child{ margin-bottom:0; }
-
   .vip-note{ font-size:0.8rem; color: var(--text-mute); margin: 14px 0 4px; }
 
-  /* ---------- Popular leagues: several upcoming fixtures per league, schedule only ---------- */
   .league-block{ margin-top:16px; }
   .league-block:first-of-type{ margin-top:0; }
   .league-block-head{ font-size:0.8rem; font-weight:700; color: var(--text); margin-bottom:8px; }
   .league-fixture-list{ display:flex; flex-direction:column; gap:6px; }
-  .league-fixture-row{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background: var(--surface-2); border:1px solid var(--line); border-radius: var(--radius-sm);
-    padding:9px 11px; font-size:0.78rem;
-  }
+  .league-fixture-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background: var(--surface-2); border:1px solid var(--line); border-radius: var(--radius-sm); padding:9px 11px; font-size:0.78rem; }
   .league-fixture-row .lf-teams{ display:flex; align-items:center; gap:5px; color: var(--text-dim); min-width:0; overflow:hidden; flex:1; }
   .league-fixture-row .lf-teams strong{ color: var(--text); font-weight:600; }
   .league-fixture-row .lf-club-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex-shrink:1; }
   .league-fixture-row .lf-teams > span:not(.lf-club-name){ flex-shrink:0; opacity:0.6; font-size:0.72rem; }
   .league-fixture-row .lf-badge{ width:16px; height:16px; border-radius:50%; object-fit:cover; background:#fff; flex-shrink:0; }
-  @media (max-width:400px){
-    .league-fixture-row{ flex-wrap:wrap; }
-    .league-fixture-row .lf-when{ text-align:left; }
-  }
+  @media (max-width:400px){ .league-fixture-row{ flex-wrap:wrap; } .league-fixture-row .lf-when{ text-align:left; } }
   .league-fixture-row .lf-when{ flex-shrink:0; text-align:right; font-family: var(--font-mono); color: var(--text-mute); font-size:0.7rem; line-height:1.3; }
   .league-fixture-row .lf-when .lf-time{ display:block; color: var(--gold); font-weight:600; }
   .league-fixture-loading, .league-fixture-empty{ font-size:0.78rem; color: var(--text-mute); padding:6px 2px; }
 
-  /* ---------- VIP stat header ---------- */
   .vip-stat-header{ display:grid; grid-template-columns: 2fr 1fr 1fr; gap:16px; margin-bottom:8px; }
   @media (max-width:700px){ .vip-stat-header{ grid-template-columns:1fr; } }
-  .vip-stat-header .big{
-    background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 60%, var(--grad-c));
-    border-radius: var(--radius-lg); padding:22px; box-shadow: var(--shadow);
-  }
+  .vip-stat-header .big{ background: linear-gradient(135deg, var(--grad-a), var(--grad-b) 60%, var(--grad-c)); border-radius: var(--radius-lg); padding:22px; box-shadow: var(--shadow); }
   .vip-stat-header .big .num{ font-family: var(--font-mono); font-weight:800; font-size:2.2rem; color:#fff; }
   .vip-stat-header .big .label{ font-size:0.8rem; color:rgba(255,255,255,0.85); margin-top:4px; }
   .vip-stat-header .cell{ background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg); padding:22px; display:flex; flex-direction:column; justify-content:center; }
@@ -495,12 +275,8 @@
   .vip-stat-header .cell.loss .num{ color: var(--loss); }
   .vip-stat-header .cell .label{ font-size:0.78rem; color: var(--text-mute); margin-top:4px; }
 
-  /* ---------- Support tab ---------- */
   .support-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; margin-bottom:22px; }
-  .support-btn{
-    display:flex; align-items:center; gap:14px; padding:18px; border-radius: var(--radius-md);
-    background: var(--surface); border:1px solid var(--line); transition: border-color .15s ease;
-  }
+  .support-btn{ display:flex; align-items:center; gap:14px; padding:18px; border-radius: var(--radius-md); background: var(--surface); border:1px solid var(--line); transition: border-color .15s ease; }
   .support-btn:hover{ border-color: var(--gold); }
   .support-btn .ic{ width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .support-btn.whatsapp .ic{ background: rgba(52,211,153,0.15); color: var(--win); }
@@ -509,19 +285,11 @@
   .support-btn .txt strong{ display:block; font-size:0.94rem; }
   .support-btn .txt span{ font-size:0.78rem; color: var(--text-mute); }
   .support-hours{ font-size:0.8rem; color: var(--text-mute); margin: 4px 0 24px; }
-
   .disclaimer{ font-size:0.72rem; color: var(--text-mute); line-height:1.7; max-width:640px; }
 
-  /* ---------- Footer ---------- */
   .site-footer{ border-top:1px solid var(--line); background: var(--bg-soft); margin-top:20px; }
   .footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:40px; padding:48px 0 36px; }
-  @media (max-width:720px){
-    .footer-grid{
-      grid-template-columns: 1fr 1fr;
-      gap: 24px 20px;
-    }
-    .footer-brand-col{ grid-column: 1 / -1; }
-  }
+  @media (max-width:720px){ .footer-grid{ grid-template-columns: 1fr 1fr; gap: 24px 20px; } .footer-brand-col{ grid-column: 1 / -1; } }
   .footer-brand-col{ padding-left: 28px; }
   @media (max-width:720px){ .footer-brand-col{ padding-left: 16px; } }
   .footer-brand-mark{ font-family:'Permanent Marker', cursive; font-weight:400; font-size:1.6rem; letter-spacing:0.01em; transform: rotate(-1deg); display:inline-block; }
@@ -532,124 +300,52 @@
   .footer-grid a:hover, .footer-grid button:hover{ color: var(--gold); }
   .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding:18px 0; font-size:0.74rem; color: var(--text-mute); }
 
-  /* ---------- Floating community button ---------- */
   .fab-wrap{ position: fixed; z-index:60; right:28px; bottom:28px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
-  .fab-option{
-    display:flex; align-items:center; gap:8px; background: var(--surface-2); border:1px solid var(--line);
-    padding:9px 14px 9px 9px; border-radius:999px; box-shadow: var(--shadow);
-    opacity:0; transform: translateY(8px) scale(0.9); pointer-events:none;
-    transition: all 0.18s ease; font-size:0.84rem; font-weight:600;
-  }
+  .fab-option{ display:flex; align-items:center; gap:8px; background: var(--surface-2); border:1px solid var(--line); padding:9px 14px 9px 9px; border-radius:999px; box-shadow: var(--shadow); opacity:0; transform: translateY(8px) scale(0.9); pointer-events:none; transition: all 0.18s ease; font-size:0.84rem; font-weight:600; }
   .fab-wrap.open .fab-option{ opacity:1; transform:none; pointer-events:auto; }
   .fab-option .dot{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .fab-option.wa .dot{ background: var(--win); color:#06281c; }
   .fab-option.tg .dot{ background:#38a1ff; color:#04203f; }
-  .fab-main{
-    width:58px; height:58px; border-radius:50%;
-    background: linear-gradient(135deg, var(--grad-b), var(--grad-c));
-    display:flex; align-items:center; justify-content:center;
-    box-shadow: 0 10px 24px -6px rgba(124,58,237,0.6);
-    transition: transform 0.2s ease;
-  }
+  .fab-main{ width:58px; height:58px; border-radius:50%; background: linear-gradient(135deg, var(--grad-b), var(--grad-c)); display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 24px -6px rgba(124,58,237,0.6); transition: transform 0.2s ease; }
   .fab-wrap.open .fab-main{ transform: rotate(45deg); }
 
-  /* ---------- VIP info modal ---------- */
-  .modal-overlay{
-    position: fixed; inset:0; z-index:200;
-    background: rgba(5,7,15,0.72);
-    backdrop-filter: blur(6px);
-    display:flex; align-items:center; justify-content:center;
-    padding: 20px;
-    opacity:0; visibility:hidden;
-    transition: opacity 0.25s ease;
-  }
+  .modal-overlay{ position: fixed; inset:0; z-index:200; background: rgba(5,7,15,0.72); backdrop-filter: blur(6px); display:flex; align-items:center; justify-content:center; padding: 20px; opacity:0; visibility:hidden; transition: opacity 0.25s ease; }
   .modal-overlay.open{ opacity:1; visibility:visible; }
-  .modal-box{
-    position:relative; width:100%; max-width:540px;
-    background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg);
-    box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7);
-    transform: translateY(16px) scale(0.97);
-    transition: transform 0.25s ease;
-    overflow:hidden;
-  }
+  .modal-box{ position:relative; width:100%; max-width:540px; background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7); transform: translateY(16px) scale(0.97); transition: transform 0.25s ease; overflow:hidden; }
   .modal-overlay.open .modal-box{ transform:none; }
   .modal-scroll{ max-height: min(82vh, 720px); overflow-y:auto; padding: 32px 26px 26px; }
-  .modal-close{
-    position:absolute; top:14px; right:14px; z-index:2;
-    width:34px; height:34px; border-radius:50%;
-    background: var(--surface-2); color: var(--text-dim);
-    display:flex; align-items:center; justify-content:center;
-  }
+  .modal-close{ position:absolute; top:14px; right:14px; z-index:2; width:34px; height:34px; border-radius:50%; background: var(--surface-2); color: var(--text-dim); display:flex; align-items:center; justify-content:center; }
   .modal-close:hover{ color: var(--text); }
   .modal-badges{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-  .modal-badge{
-    display:inline-flex; align-items:center; gap:6px;
-    font-family: var(--font-mono); font-weight:700; font-size:0.78rem;
-    color: var(--gold); background: rgba(251,191,36,0.12);
-    border:1px solid rgba(251,191,36,0.3);
-    padding: 5px 12px; border-radius:999px;
-  }
+  .modal-badge{ display:inline-flex; align-items:center; gap:6px; font-family: var(--font-mono); font-weight:700; font-size:0.78rem; color: var(--gold); background: rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.3); padding: 5px 12px; border-radius:999px; }
   .modal-title{ font-size:1.35rem; font-weight:800; line-height:1.32; margin-bottom:14px; }
   .modal-p{ font-size:0.92rem; color: var(--text-dim); line-height:1.65; margin-bottom:14px; }
   .modal-highlight{ color: var(--text); font-weight:600; }
   .modal-sub{ font-size:1rem; font-weight:700; margin: 18px 0 12px; }
   .modal-benefits{ display:flex; flex-direction:column; gap:11px; margin-bottom:18px; }
   .modal-benefits li{ padding-left:28px; position:relative; font-size:0.9rem; color: var(--text-dim); line-height:1.4; }
-  .modal-benefits li::before{
-    content:"✓"; position:absolute; left:0; top:1px; color: var(--win); font-weight:800; font-size:0.66rem;
-    background: rgba(52,211,153,0.14); width:18px; height:18px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-  }
+  .modal-benefits li::before{ content:"✓"; position:absolute; left:0; top:1px; color: var(--win); font-weight:800; font-size:0.66rem; background: rgba(52,211,153,0.14); width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
   .modal-ctas{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
   .modal-ctas .btn{ flex:1; min-width:180px; }
   .modal-fine{ font-size:0.72rem; color: var(--text-mute); text-align:center; margin-top:16px; }
+  @media (max-width:480px){ .modal-title{ font-size:1.15rem; } .modal-scroll{ padding: 28px 20px 22px; } }
 
-  @media (max-width:480px){
-    .modal-title{ font-size:1.15rem; }
-    .modal-scroll{ padding: 28px 20px 22px; }
-  }
-
-  /* ---------- Join VIP story (WhatsApp/IG-status style pitch) ---------- */
-  .story-overlay{
-    position: fixed; inset:0; z-index:300;
-    background:#000;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; visibility:hidden;
-    transition: opacity 0.2s ease;
-  }
+  .story-overlay{ position: fixed; inset:0; z-index:300; background:#000; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition: opacity 0.2s ease; }
   .story-overlay.open{ opacity:1; visibility:visible; }
   .story-frame{ position:relative; width:100%; height:100%; max-width:480px; margin:auto; background: var(--bg); overflow:hidden; }
-  @media (min-width:560px){
-    .story-frame{ height:92vh; max-height:900px; border-radius: var(--radius-lg); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); }
-  }
+  @media (min-width:560px){ .story-frame{ height:92vh; max-height:900px; border-radius: var(--radius-lg); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); } }
   .story-progress{ position:absolute; top:14px; left:14px; right:14px; z-index:5; display:flex; gap:5px; }
   .story-progress .bar{ flex:1; height:3px; border-radius:999px; background: rgba(255,255,255,0.25); overflow:hidden; }
   .story-progress .bar-fill{ display:block; height:100%; width:0%; background:#fff; }
   .story-progress .bar.done .bar-fill{ width:100%; }
-  .story-close{
-    position:absolute; top:10px; right:10px; z-index:6;
-    width:36px; height:36px; border-radius:50%;
-    background: rgba(0,0,0,0.35); color:#fff;
-    display:flex; align-items:center; justify-content:center;
-  }
+  .story-close{ position:absolute; top:10px; right:10px; z-index:6; width:36px; height:36px; border-radius:50%; background: rgba(0,0,0,0.35); color:#fff; display:flex; align-items:center; justify-content:center; }
   .story-slides{ position:relative; width:100%; height:100%; }
-  .story-slide{
-    position:absolute; inset:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding: 84px 32px;
-    opacity:0; pointer-events:none;
-    transition: opacity 0.25s ease;
-  }
+  .story-slide{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 84px 32px; opacity:0; pointer-events:none; transition: opacity 0.25s ease; }
   .story-slide.is-active{ opacity:1; pointer-events:auto; }
   .story-slide:nth-child(odd){ background: radial-gradient(120% 90% at 50% 0%, rgba(124,58,237,0.35), transparent 65%), var(--bg); }
   .story-slide:nth-child(even){ background: radial-gradient(120% 90% at 50% 100%, rgba(245,158,11,0.22), transparent 65%), var(--bg); }
   .story-icon{ font-size:2.6rem; margin-bottom:18px; }
-  .story-avatar{
-    width:64px; height:64px; border-radius:50%; object-fit:cover;
-    background:#fff; border:2px solid rgba(255,255,255,0.6);
-    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5);
-    margin-bottom:18px;
-  }
+  .story-avatar{ width:64px; height:64px; border-radius:50%; object-fit:cover; background:#fff; border:2px solid rgba(255,255,255,0.6); box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5); margin-bottom:18px; }
   .story-eyebrow{ font-family: var(--font-mono); font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase; color: var(--gold); margin-bottom:16px; }
   .story-headline{ font-size:1.7rem; font-weight:800; line-height:1.28; margin-bottom:14px; max-width:360px; }
   .story-headline span{ color: var(--gold); font-family: var(--font-mono); }
@@ -658,181 +354,50 @@
   .story-ctas{ display:flex; flex-direction:column; gap:10px; width:100%; max-width:280px; margin-top:24px; }
   .story-ctas .btn{ flex:none; }
   .story-fine{ font-size:0.7rem; color: var(--text-mute); margin-top:18px; }
-  @media (max-width:420px){
-    .story-headline{ font-size:1.4rem; }
-    .story-slide-cta .story-headline{ font-size:1.6rem; }
-  }
-  
-  /* ---------- Button clickability fix ---------- */
-button,
-.btn,
-[data-goto],
-[data-modal],
-[data-story] {
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  user-select: none !important;
-  -webkit-tap-highlight-color: transparent !important;
-}
+  @media (max-width:420px){ .story-headline{ font-size:1.4rem; } .story-slide-cta .story-headline{ font-size:1.6rem; } }
 
-/* Make sure the entire button area is tappable */
-button *,
-.btn * {
-  pointer-events: none !important;
-}
+  button, .btn, [data-goto], [data-modal], [data-story] { cursor: pointer !important; pointer-events: auto !important; user-select: none !important; -webkit-tap-highlight-color: transparent !important; }
+  button *, .btn * { pointer-events: none !important; }
 
+  .spot-reviewer img, .avatar-proof-stack img { opacity: 0; animation: fadeIn 0.5s ease forwards; }
+  .avatar-proof-stack img:nth-child(1) { animation-delay: 0.1s; }
+  .avatar-proof-stack img:nth-child(2) { animation-delay: 0.2s; }
+  .avatar-proof-stack img:nth-child(3) { animation-delay: 0.3s; }
+  .avatar-proof-stack img:nth-child(4) { animation-delay: 0.4s; }
+  .avatar-proof-stack img:nth-child(5) { animation-delay: 0.5s; }
 
-/* ---------- Testimonial image fade-in ---------- */
-.spot-reviewer img,
-.avatar-proof-stack img {
-  opacity: 0;
-  animation: fadeIn 0.5s ease forwards;
-}
-
-.avatar-proof-stack img:nth-child(1) { animation-delay: 0.1s; }
-.avatar-proof-stack img:nth-child(2) { animation-delay: 0.2s; }
-.avatar-proof-stack img:nth-child(3) { animation-delay: 0.3s; }
-.avatar-proof-stack img:nth-child(4) { animation-delay: 0.4s; }
-.avatar-proof-stack img:nth-child(5) { animation-delay: 0.5s; }
-
-
-
-/* ---------- Cookie consent (bottom sheet) ---------- */
-  .cookie-overlay{
-    position: fixed; inset:0; z-index:400;
-    display:flex; align-items:flex-end; justify-content:center;
-    background: rgba(5,7,15,0.55);
-    opacity:0; pointer-events:none;
-    transition: opacity 0.3s ease;
-    padding: 0 12px;
-  }
+  .cookie-overlay{ position: fixed; inset:0; z-index:400; display:flex; align-items:flex-end; justify-content:center; background: rgba(5,7,15,0.55); opacity:0; pointer-events:none; transition: opacity 0.3s ease; padding: 0 12px; }
   .cookie-overlay.open{ opacity:1; pointer-events:auto; }
-  
-  .cookie-sheet{
-    width:100%; max-width:560px;
-    background: var(--surface); border:1px solid var(--line);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    padding: 22px 22px calc(22px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -20px 50px -20px rgba(0,0,0,0.6);
-    transform: translateY(100%);
-    transition: transform 0.3s ease;
-  }
+  .cookie-sheet{ width:100%; max-width:560px; background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 22px 22px calc(22px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -20px 50px -20px rgba(0,0,0,0.6); transform: translateY(100%); transition: transform 0.3s ease; }
   .cookie-overlay.open .cookie-sheet{ transform: translateY(0); }
   .cookie-title{ font-size:1.02rem; font-weight:800; margin-bottom:8px; }
   .cookie-text{ font-size:0.85rem; color: var(--text-dim); line-height:1.55; margin-bottom:16px; }
   .cookie-ctas{ display:flex; gap:10px; }
   .cookie-ctas .btn{ flex:1; padding:11px 16px; font-size:0.86rem; }
-  @media (min-width:560px){
-    .cookie-sheet{ border-radius: var(--radius-lg); margin-bottom:16px; }
-  }
-  
-  
- .hero-app-btn{
-  display:none;
-  margin-top:12px;
-  margin-left:auto;
-  margin-right:auto;
-  width:100%;
-  max-width:420px;
-}
-@media (max-width:900px){
-  .hero-app-btn{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-  }
-}
-  
-  
-  
- /* ---------- VIP Offer Modal (SureTips Native) ---------- */
-.vip-offer-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  background: rgba(5, 7, 15, 0.65);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  padding: 20px;
-}
-.vip-offer-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-.vip-offer-box {
-  background: linear-gradient(135deg, #2a0e61, #7c3aed 55%, #f59e0b);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  max-width: 380px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow);
-  transform: translateX(-120%);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vip-offer-overlay.open .vip-offer-box {
-  transform: translateX(0);
-}
-.vip-offer-box h2 {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-.vip-offer-box p {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.6;
-}
-.vip-offer-highlight {
-  color: var(--gold);
-  font-weight: 700;
-}
-.vip-offer-btns {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
-}
-.vip-offer-btn {
-  flex: 1;
-  padding: 13px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  text-align: center;
-  border: none;
-  text-decoration: none;
-  display: block;
-  transition: transform 0.15s ease;
-}
-.vip-offer-btn:active {
-  transform: scale(0.97);
-}
-.vip-offer-btn.subscribe {
-  background: linear-gradient(135deg, var(--grad-b), var(--grad-c));
-  color: #1a1206;
-}
-.vip-offer-btn.skip {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
+  @media (min-width:560px){ .cookie-sheet{ border-radius: var(--radius-lg); margin-bottom:16px; } }
 
+  .hero-app-btn{ display:none; margin-top:12px; margin-left:auto; margin-right:auto; width:100%; max-width:420px; }
+  @media (max-width:900px){ .hero-app-btn{ display:flex; align-items:center; justify-content:center; gap:8px; } }
+
+  .vip-offer-overlay { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: flex-start; background: rgba(5, 7, 15, 0.65); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; }
+  .vip-offer-overlay.open { opacity: 1; pointer-events: auto; }
+  .vip-offer-box { background: linear-gradient(135deg, #2a0e61, #7c3aed 55%, #f59e0b); border-radius: var(--radius-lg); padding: 28px 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: var(--shadow); transform: translateX(-120%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .vip-offer-overlay.open .vip-offer-box { transform: translateX(0); }
+  .vip-offer-box h2 { font-size: 1.4rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+  .vip-offer-box p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
+  .vip-offer-highlight { color: var(--gold); font-weight: 700; }
+  .vip-offer-btns { display: flex; gap: 10px; margin-top: 22px; }
+  .vip-offer-btn { flex: 1; padding: 13px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-align: center; border: none; text-decoration: none; display: block; transition: transform 0.15s ease; }
+  .vip-offer-btn:active { transform: scale(0.97); }
+  .vip-offer-btn.subscribe { background: linear-gradient(135deg, var(--grad-b), var(--grad-c)); color: #1a1206; }
+  .vip-offer-btn.skip { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; }
 </style>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container nav-inner">
-      
       <button class="brand" data-goto="home">SURE<span class="accent">TIPS</span></button>
-      
       <nav class="nav-links" aria-label="Primary">
         <button class="nav-link active" data-goto="home">Home</button>
         <button class="nav-link" data-goto="free">Free Predictions</button>
@@ -854,17 +419,17 @@ button *,
         </button>
       </div>
     </div>
-   <div class="mobile-menu" id="mobileMenu">
-  <div class="mobile-menu-inner">
-    <button class="nav-link" data-goto="home">Home</button>
-    <button class="nav-link" data-goto="free">Free Predictions</button>
-    <button class="nav-link" data-modal="vip-info">VIP Tips</button>
-    <button class="nav-link" data-goto="vip">VIP Results</button>
-    <a class="nav-link mobile-app-link" href="app.html">Get the App</a>
-    <button class="nav-link" data-goto="support">Support</button>
-    <button class="btn btn-primary mobile-menu-cta" data-story="join-vip">Join VIP</button>
-  </div>
-</div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <button class="nav-link" data-goto="home">Home</button>
+        <button class="nav-link" data-goto="free">Free Predictions</button>
+        <button class="nav-link" data-modal="vip-info">VIP Tips</button>
+        <button class="nav-link" data-goto="vip">VIP Results</button>
+        <a class="nav-link mobile-app-link" href="app.html">Get the App</a>
+        <button class="nav-link" data-goto="support">Support</button>
+        <button class="btn btn-primary mobile-menu-cta" data-story="join-vip">Join VIP</button>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -885,12 +450,11 @@ button *,
               <div class="stat-block"><div class="num"><span id="recordHero">37–11</span></div><div class="label">Record (W–L)</div></div>
               <div class="stat-block"><div class="num">Daily</div><div class="label">New free tips</div></div>
             </div>
-			
-          <div class="hero-ctas">
-  <button class="btn btn-primary" data-goto="vip">See VIP results</button>
-  <button class="btn btn-ghost" data-goto="free">Free tips</button>
-</div>
-<a href="app.html" class="btn btn-primary hero-app-btn">Get the App</a>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" data-goto="vip">See VIP results</button>
+              <button class="btn btn-ghost" data-goto="free">Free tips</button>
+            </div>
+            <a href="app.html" class="btn btn-primary hero-app-btn">Get the App</a>
           </div>
           <div class="hero-spotlight">
             <div class="spotlight-label">What our members are saying</div>
@@ -957,21 +521,14 @@ button *,
             <h3 class="panel-title">Popular leagues</h3>
             <div id="popularLeagues"></div>
           </div>
-          
-          
-          <!-- seio textes-->
-          
           <div class="panel">
-  <h3 class="panel-title">Expert Betting Strategy</h3>
-  <div style="font-size:0.85rem; color: var(--text-dim); line-height:1.6;">
-    <p style="margin-bottom: 12px;">Finding <strong>sure betting tips</strong> requires more than guessing. Our daily <strong>football predictions</strong> are backed by deep statistical analysis, tracking team form, head-to-head records, and crucial injury updates across the Premier League, La Liga, and global tournaments.</p>
-    <p style="margin-bottom: 12px;">Whether you are looking for high-probability <strong>Over 2.5 goals</strong>, strategic <strong>BTTS (Both Teams To Score)</strong> picks, or exact match results, we log every single outcome. No deleted losses, just transparent data.</p>
-    <p>Start with our <a href="#free" data-goto="free" style="color: var(--text); font-weight: 600; text-decoration: underline;">Free Predictions</a>, or upgrade to get early access to our highest-confidence <a href="#vip" data-goto="vip" style="color: var(--gold); font-weight: 600;">VIP Tips</a> before kickoff odds drop.</p>
-  </div>
-</div>
-
-
-
+            <h3 class="panel-title">Expert Betting Strategy</h3>
+            <div style="font-size:0.85rem; color: var(--text-dim); line-height:1.6;">
+              <p style="margin-bottom: 12px;">Finding <strong>sure betting tips</strong> requires more than guessing. Our daily <strong>football predictions</strong> are backed by deep statistical analysis, tracking team form, head-to-head records, and crucial injury updates across the Premier League, La Liga, and global tournaments.</p>
+              <p style="margin-bottom: 12px;">Whether you are looking for high-probability <strong>Over 2.5 goals</strong>, strategic <strong>BTTS (Both Teams To Score)</strong> picks, or exact match results, we log every single outcome. No deleted losses, just transparent data.</p>
+              <p>Start with our <a href="#free" data-goto="free" style="color: var(--text); font-weight: 600; text-decoration: underline;">Free Predictions</a>, or upgrade to get early access to our highest-confidence <a href="#vip" data-goto="vip" style="color: var(--gold); font-weight: 600;">VIP Tips</a> before kickoff odds drop.</p>
+            </div>
+          </div>
           <div class="panel community-panel">
             <h3 class="panel-title">Join our community</h3>
             <p class="panel-sub">Get every tip the moment it's posted.</p>
@@ -1141,10 +698,8 @@ button *,
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
-       <div class="brand footer-brand-mark">SURE<span class="accent">TIPS</span></div>
-        <p class="footer-tagline"><b>SURE TIPS</b> delivers reliable football predictions backed by expert analysis and smart data insights.<br> Get daily match tips, high-confidence picks, and accurate odds across top leagues worldwide. <br>Designed for both beginners and experienced bettors, SURE TIPS helps you make informed decisions with ease.
-
-<br>Stay consistent. Stay winning with SURE TIPS. ⚽📈</p>
+        <div class="brand footer-brand-mark">SURE<span class="accent">TIPS</span></div>
+        <p class="footer-tagline"><b>SURE TIPS</b> delivers reliable football predictions backed by expert analysis and smart data insights.<br> Get daily match tips, high-confidence picks, and accurate odds across top leagues worldwide. <br>Designed for both beginners and experienced bettors, SURE TIPS helps you make informed decisions with ease.<br>Stay consistent. Stay winning with SURE TIPS. ⚽📈</p>
       </div>
       <div>
         <h4>Sections</h4>
@@ -1153,17 +708,17 @@ button *,
           <li><button data-goto="free">Free Predictions</button></li>
           <li><button data-modal="vip-info">VIP Tips</button></li>
           <li><button data-goto="vip">VIP Results</button></li>
-		    <li><a href="app.html">Get the App</a></li>
+          <li><a href="app.html">Get the App</a></li>
           <li><button data-goto="support">Support</button></li>
         </ul>
       </div>
       <div>
         <h4>Contact</h4>
         <ul>
-  <li><a data-link-key="footer_wa" href="https://wa.me/message/PTEJKBHXGHUOG1" target="_blank" rel="noopener" style="position:relative; z-index:5;">WhatsApp</a></li>
-  <li><a data-link-key="footer_tg" href="https://t.me/SURETIPS_8" target="_blank" rel="noopener" style="position:relative; z-index:5;">Telegram</a></li>
-  <li><a data-link-key="footer_email" href="mailto:fixedagent09@gmail.com" target="_blank" rel="noopener" style="color:var(--text-mute); font-size:0.85rem; position:relative; z-index:999; pointer-events:auto; display:inline-block;">Email US</a></li>
-</ul>
+          <li><a data-link-key="footer_wa" href="https://wa.me/message/PTEJKBHXGHUOG1" target="_blank" rel="noopener" style="position:relative; z-index:5;">WhatsApp</a></li>
+          <li><a data-link-key="footer_tg" href="https://t.me/SURETIPS_8" target="_blank" rel="noopener" style="position:relative; z-index:5;">Telegram</a></li>
+          <li><a data-link-key="footer_email" href="mailto:fixedagent09@gmail.com" target="_blank" rel="noopener" style="color:var(--text-mute); font-size:0.85rem; position:relative; z-index:999; pointer-events:auto; display:inline-block;">Email US</a></li>
+        </ul>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -1200,7 +755,6 @@ button *,
         </div>
         <h3 id="vipModalTitle" class="modal-title">SureTips VIP — this is where smart bettors win consistently.</h3>
         <p class="modal-p">Stop relying on luck. Join SureTips VIP and get access to carefully analyzed football predictions designed to help you make smarter betting decisions.</p>
-
         <h4 class="modal-sub">🔥 VIP Benefits</h4>
         <ul class="modal-benefits">
           <li>Daily premium football predictions</li>
@@ -1211,16 +765,11 @@ button *,
           <li>Fast customer support via WhatsApp & Telegram</li>
           <li>Affordable VIP membership with great value</li>
         </ul>
-
         <p class="modal-p">Thousands of bettors lose money by following random tips. With SureTips VIP, you get organized, researched predictions to improve your betting decisions.</p>
         <p class="modal-p modal-highlight">💎 Upgrade to VIP today and take your betting to the next level.</p>
         <p class="modal-p">Join the winning community now and start winning daily.</p>
-
         <div class="modal-ctas">
           <a class="btn btn-primary" data-link-key="modal_wa" href="https://suretipsplus.com/pay.html" target="_blank" rel="noopener">Subscribe</a>
-		  <!--hide
-          <a class="btn btn-ghost" data-link-key="modal_tg" href="https://suretipsplus.com/pay.html" target="_blank" rel="noopener">Subscribe</a>
-		  -->
         </div>
         <p class="modal-fine">18+ · Please gamble responsibly</p>
       </div>
@@ -1281,29 +830,25 @@ button *,
   </div>
 
 <script>
-   //URL TO MATCH YOUR CLOUDFLARE WORKER
 const WORKER_URL = "https://suretips-data.cybercatclient.workers.dev";
-
-const WORKER_CACHE_MS = 3 * 60 * 1000; // 3 minutes
+const WORKER_CACHE_MS = 3 * 60 * 1000;
 
 async function fetchWorkerBucket(bucket, fallback){
   const cacheKey = `worker_cache_${bucket}`;
-
   try{
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
     if(cached && (Date.now() - cached.timestamp) < WORKER_CACHE_MS){
       return cached.data;
     }
-  }catch(e){ /* ignore unreadable cache, fall through to fetch */ }
+  }catch(e){}
 
   try{
-    const res = await fetch(`${WORKER_URL}?bucket=${bucket}`);
+    const res = await fetch(`${WORKER_URL}?bucket=${bucket}&_=${Date.now()}`);
     if(!res.ok) throw new Error("bad response");
     const data = await res.json();
     if (Array.isArray(data) && data.length === 0) return fallback;
     if (typeof data === 'object' && Object.keys(data).length === 0) return fallback;
-
-    try{ sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data })); }catch(e){ /* storage unavailable, skip caching */ }
+    try{ sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data })); }catch(e){}
     return data;
   }catch(e){
     console.warn(`Could not load bucket ${bucket}, using fallback`, e);
@@ -1311,11 +856,8 @@ async function fetchWorkerBucket(bucket, fallback){
   }
 }
 
-
-
 async function fetchSettings(){
   const cacheKey = "worker_cache_settings";
-  
   try{
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
     if(cached && (Date.now() - cached.timestamp) < WORKER_CACHE_MS){
@@ -1324,24 +866,18 @@ async function fetchSettings(){
   }catch(e){}
   
   try{
-    // ✅ FIX 1: Added &_=${Date.now()} to bypass browser and Cloudflare edge caching
     const res = await fetch(`${WORKER_URL}?bucket=settings&_=${Date.now()}`);
     if(!res.ok) throw new Error("bad response");
     const data = await res.json();
-    
-    // ✅ FIX 2: If the worker returns an empty object {}, use fallback defaults
     if (!data || Object.keys(data).length === 0) {
       return { winRateTotal: 45, winRateMin: 40 };
     }
-
     try{ sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data })); }catch(e){}
     return data;
   }catch(e){
-    return { winRateTotal: 45, winRateMin: 40 }; // fallback defaults
+    return { winRateTotal: 45, winRateMin: 40 };
   }
 }
-
-
 
 async function fetchRemoteBin(binId, fallback){
   try{
@@ -1357,28 +893,11 @@ async function fetchRemoteBin(binId, fallback){
     return fallback;
   }
 }
-  
-  
-/*  ============================================================
-   EDIT ME — Member testimonials (home page carousel).
-   No photos needed: each reviewer gets an auto-generated colored
-   circle with their initials (generated locally, no external
-   requests, no real photos — good for reviewer privacy). If you
-   ever do want to swap in a real photo for someone, just set
-   their `avatar` field to an image URL and it'll be used instead.
-   `rating` is out of 5 (whole numbers only).
-   ============================================================ */
+
 const AVATAR_PALETTE = ["#7c3aed", "#f59e0b", "#34d399", "#38a1ff", "#fb7185", "#fbbf24"];
 
 function initialsAvatar(name){
-  const initials = (name || "?")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(w => w[0].toUpperCase())
-    .join("");
-  // Deterministic color per name, so the same person always gets the same
-  // color (matters when the same reviewer's slide re-renders or repeats).
+  const initials = (name || "?").split(" ").filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
   let hash = 0;
   for(let i = 0; i < name.length; i++){ hash = (hash * 31 + name.charCodeAt(i)) >>> 0; }
   const color = AVATAR_PALETTE[hash % AVATAR_PALETTE.length];
@@ -1386,31 +905,14 @@ function initialsAvatar(name){
   return "data:image/svg+xml," + encodeURIComponent(svg);
 }
 
-
-
-// Free Predictions tab 68 — today's 2 live picks (fixture, kickoff, and both
-// club badges are resolved live via TheSportsDB + Wikipedia fallback, same
-// as the spotlight picks above) plus the last 2 days of already-settled
-// results (static, same shape as VIP_HISTORY — no live lookup needed since
-// those matches are done).
-//
-// The daysAgo:0 entries are also what populates "Today's Featured Matches"
-// on the home page — no separate list or API needed for that section.
-
 const FREE_PICKS_FALLBACK = [
-  // Today — live, no result yet. Also shown in "Today's Featured Matches".
   { daysAgo: 0, team: "Arsenal",     pick: "GG + Over 2.5",   odds: "2.65" },
   { daysAgo: 0, team: "Real Madrid", pick: "Home + Over 1.5", odds: "2.40" },
-
-  // Last 2 days — settled results, shown under "Recent Results"
   { daysAgo: 1, league: "Spain — La Liga",        time: "20:00", home: "Almeria", away: "Sevilla",  pick: "Home + Over 2.5", odds: "2.95", score: "2:1", result: "win" },
   { daysAgo: 1, league: "Spain — La Liga 2",      time: "18:00", home: "Alaves",  away: "Mirandes", pick: "GG + Over 2.5",   odds: "2.60", score: "1:1", result: "win" },
   { daysAgo: 2, league: "England — Championship", time: "19:45", home: "Leeds",   away: "Norwich",  pick: "Over 2.5",        odds: "1.95", score: "2:2", result: "win" },
   { daysAgo: 2, league: "Italy — Serie A",        time: "17:30", home: "Napoli",  away: "Roma",     pick: "GG",              odds: "1.85", score: "1:0", result: "loss" }
 ];
-
-// Popular leagues panel (sidebar): several upcoming fixtures per league, Ids are TheSportsDB's stable league ids.
-
 
 const POPULAR_LEAGUES = [
   { name: "Premier League",   id: 4328 },
@@ -1420,18 +922,6 @@ const POPULAR_LEAGUES = [
   { name: "Serie A",          id: 4332 },
   { name: "Ligue 1",          id: 4334 }
 ];
-
-
-// VIP Results tab — this is YOUR track record, not fetched from anywhere.
-// Keep this manual: it's a log of picks you already made and how they landed.
-// most recent first. result: "win" | "loss" | "void"
-//
-// Dates are relative: daysAgo:1 means "yesterday" (relative to whenever the
-// page loads), daysAgo:2 means "the day before that", etc. This keeps the
-// log looking current automatically — no need to hand-edit dates. The most
-// recent result always shows as yesterday, since today's matches haven't
-// finished yet.
-
 
 const VIP_HISTORY_FALLBACK = [
   { daysAgo: 1, league: "International — World Cup", time: "22:00", home: "Norway", away: "England", pick: "Away/Draw + GG", odds: "2.80", score: "1:1", result: "win" },
@@ -1451,13 +941,6 @@ const VIP_HISTORY_FALLBACK = [
 ];
 </script>
 <script>
-/* ============================================================
-   LIVE DATA LAYER — resolves a team name to its full next
-   fixture (opponent, league, date, kickoff, both badges) via
-   TheSportsDB. Falls back to placeholder badges and "TBD" text
-   if a lookup fails, so the site never breaks if the API is
-   down or a team name isn't found.
-   ============================================================ */
 (function(){
   window.SureTipsData = window.SureTipsData || {};
   const CACHE_KEY = "suretips_fixture_cache_v2";
@@ -1466,33 +949,21 @@ const VIP_HISTORY_FALLBACK = [
 
   let fixtureCache = {};
   try { fixtureCache = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "{}"); } catch(e){ fixtureCache = {}; }
-
-  function saveCache(){
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(fixtureCache)); } catch(e){ /* storage unavailable, skip caching */ }
-  }
+  function saveCache(){ try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(fixtureCache)); } catch(e){} }
 
   let leagueCache = {};
   try { leagueCache = JSON.parse(sessionStorage.getItem(LEAGUE_CACHE_KEY) || "{}"); } catch(e){ leagueCache = {}; }
+  function saveLeagueCache(){ try { sessionStorage.setItem(LEAGUE_CACHE_KEY, JSON.stringify(leagueCache)); } catch(e){} }
 
-  function saveLeagueCache(){
-    try { sessionStorage.setItem(LEAGUE_CACHE_KEY, JSON.stringify(leagueCache)); } catch(e){ /* storage unavailable, skip caching */ }
-  }
-
-  // Resolve a team name to its TheSportsDB team object (id + badge)
   async function lookupTeam(name){
     try{
       const res = await fetch(`https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/searchteams.php?t=${encodeURIComponent(name)}`);
       if(!res.ok) throw new Error("bad response");
       const data = await res.json();
       return (data && data.teams && data.teams[0]) || null;
-    }catch(e){
-      return null;
-    }
+    }catch(e){ return null; }
   }
 
-  // Given a team ID, fetch its badge from TheSportsDB. Returns null (not
-  // FALLBACK_BADGE) on failure so callers can tell "no badge yet" apart
-  // from "we already gave up" and still try a fallback source.
   async function badgeForTeamId(id){
     if(!id) return null;
     try{
@@ -1501,52 +972,30 @@ const VIP_HISTORY_FALLBACK = [
       const data = await res.json();
       const team = data && data.teams && data.teams[0];
       return (team && team.strTeamBadge) ? team.strTeamBadge : null;
-    }catch(e){
-      return null;
-    }
+    }catch(e){ return null; }
   }
 
-  // Wikipedia fallback badge lookup — free, no key, no rate-limit worries,
-  // and works for any club name (not just the top European leagues).
-  // Wikimedia enables CORS on this endpoint (Access-Control-Allow-Origin: *),
-  // so it's safe to call straight from the browser. Most football club
-  // articles use the crest as the page's lead image, which the summary
-  // endpoint returns as `thumbnail.source` — not guaranteed for every club,
-  // but a solid free fallback when TheSportsDB's shared demo key comes up empty.
   const wikiBadgeCache = {};
   async function wikipediaBadge(teamName){
     if(!teamName) return null;
     if(wikiBadgeCache[teamName] !== undefined) return wikiBadgeCache[teamName];
-
-    // Plain team names often collide with a place, a person, or something
-    // else entirely on Wikipedia ("Chelsea" -> the London district,
-    // "Birmingham City" -> the city itself) and land on a disambiguation
-    // page with no thumbnail. Try the conventional football-club article
-    // title first, then fall back to the plain name as a last resort.
     const candidates = [`${teamName} F.C.`, `${teamName} FC`, teamName];
-
     for(const title of candidates){
       try{
         const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
         if(!res.ok) continue;
         const data = await res.json();
-        if(data && data.type === 'disambiguation') continue; // wrong page, try next candidate
+        if(data && data.type === 'disambiguation') continue;
         if(data && data.thumbnail && data.thumbnail.source){
           wikiBadgeCache[teamName] = data.thumbnail.source;
           return data.thumbnail.source;
         }
-      }catch(e){ /* try next candidate */ }
+      }catch(e){}
     }
-
     wikiBadgeCache[teamName] = null;
     return null;
   }
 
-  // Shared badge resolver used everywhere a logo is needed: TheSportsDB
-  // first (also gets us fixture data elsewhere), then Wikipedia, then the
-  // placeholder ball icon as a last resort. Needs both the team's
-  // TheSportsDB id (for the primary lookup) and its name (for the
-  // Wikipedia fallback, which doesn't know about TheSportsDB ids).
   async function resolveBadge(teamId, teamName){
     const sportsDbBadge = await badgeForTeamId(teamId);
     if(sportsDbBadge) return sportsDbBadge;
@@ -1554,21 +1003,14 @@ const VIP_HISTORY_FALLBACK = [
     return wikiBadge || FALLBACK_BADGE;
   }
 
-  // Full fixture resolution: team name -> { league, home, away, homeLogo, awayLogo, kickoff, date, time }
   async function resolveFixture(teamName){
     if(fixtureCache[teamName]) return fixtureCache[teamName];
-
     const team = await lookupTeam(teamName);
     if(!team){
-      const fallback = {
-        league: "Fixture unavailable", home: teamName, away: "TBD",
-        homeLogo: FALLBACK_BADGE, awayLogo: FALLBACK_BADGE,
-        kickoff: null, date: "Fixture TBD", time: "TBD"
-      };
+      const fallback = { league: "Fixture unavailable", home: teamName, away: "TBD", homeLogo: FALLBACK_BADGE, awayLogo: FALLBACK_BADGE, kickoff: null, date: "Fixture TBD", time: "TBD" };
       fixtureCache[teamName] = fallback;
       return fallback;
     }
-
     let ev = null;
     try{
       const res = await fetch(`https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/eventsnext.php?id=${team.idTeam}`);
@@ -1576,19 +1018,13 @@ const VIP_HISTORY_FALLBACK = [
         const data = await res.json();
         ev = (data && data.events && data.events[0]) || null;
       }
-    }catch(e){ /* leave ev as null, handled below */ }
+    }catch(e){}
 
     let result;
     if(!ev){
       const homeLogo = team.strTeamBadge || await resolveBadge(team.idTeam, team.strTeam);
-      result = {
-        league: team.strLeague || "League TBD",
-        home: team.strTeam, away: "Opponent TBD",
-        homeLogo: homeLogo, awayLogo: FALLBACK_BADGE,
-        kickoff: null, date: "Fixture TBD", time: "TBD"
-      };
+      result = { league: team.strLeague || "League TBD", home: team.strTeam, away: "Opponent TBD", homeLogo: homeLogo, awayLogo: FALLBACK_BADGE, kickoff: null, date: "Fixture TBD", time: "TBD" };
     }else{
-      // Figure out which side our team is on, and fetch the opponent's badge
       const isHome = ev.idHomeTeam === team.idTeam;
       const opponentId = isHome ? ev.idAwayTeam : ev.idHomeTeam;
       const opponentName = isHome ? ev.strAwayTeam : ev.strHomeTeam;
@@ -1608,38 +1044,20 @@ const VIP_HISTORY_FALLBACK = [
         time: kickoff ? kickoff.slice(11,16) : "TBD"
       };
     }
-
     fixtureCache[teamName] = result;
     saveCache();
     return result;
   }
 
-  // Enrich a { team, pick, odds, bet } entry with the full live fixture, keeping pick/odds/bet untouched
   async function enrichPick(entry){
     const fixture = await resolveFixture(entry.team);
-    return Object.assign({}, fixture, {
-      pick: entry.pick,
-      odds: entry.odds,
-      bet: entry.bet
-    });
+    return Object.assign({}, fixture, { pick: entry.pick, odds: entry.odds, bet: entry.bet });
   }
 
-  window.SureTipsData.enrichAll = async function(list){
-    return Promise.all(list.map(enrichPick));
-  };
+  window.SureTipsData.enrichAll = async function(list){ return Promise.all(list.map(enrichPick)); };
 
-  // Fetches a league's next scheduled fixtures (schedule only, no picks/odds),
-  // sliced to the first 6 so a real matchday's worth of games can show, not
-  // just a single game. Also resolves each side's club badge via
-  // badgeForTeamId so logos can render next to the team names. Cached per
-  // session so switching tabs doesn't re-fetch. Returns null on failure so
-  // the caller can show a fallback.
-  
-  
   async function fetchLeagueFixtures(leagueId){
     const cacheKey = `sportsdb_league_${leagueId}`;
-    
-    // Device cache (12 hours — fixtures don't change that often)
     try{
       const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
       const twelveHours = 12 * 60 * 60 * 1000;
@@ -1647,16 +1065,12 @@ const VIP_HISTORY_FALLBACK = [
         return cached.data;
       }
     }catch(e){}
-    
     if(leagueCache[cacheKey]) return leagueCache[cacheKey];
-    
     try{
       const res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=${leagueId}`);
       if(!res.ok) throw new Error("SportsDB error " + res.status);
       const data = await res.json();
-      
       const events = (data && data.events) ? data.events.slice(0, 6) : [];
-      
       const fixtures = events.map(ev => {
         const kickoff = (ev.dateEvent && ev.strTime) ? `${ev.dateEvent}T${ev.strTime}` : null;
         return {
@@ -1669,16 +1083,11 @@ const VIP_HISTORY_FALLBACK = [
           timeLabel: kickoff ? ev.strTime.slice(0,5) : "TBD"
         };
       });
-      
       leagueCache[cacheKey] = fixtures;
       saveLeagueCache();
-      try{
-        sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data: fixtures }));
-      }catch(e){}
-      
+      try{ sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data: fixtures })); }catch(e){}
       return fixtures;
     }catch(e){
-      // Fallback to expired cache
       try{
         const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
         if(cached && cached.data) return cached.data;
@@ -1691,61 +1100,41 @@ const VIP_HISTORY_FALLBACK = [
 })();
 </script>
 <script>
-/* ============================================================
-   RENDER — no need to edit below this line
-   ============================================================ */
 (function(){
-
-  // Daily record
-    // Daily record
-    async function dailyRecord(){
-    // Fetch settings from Worker
+  async function dailyRecord(){
     const settings = await fetchSettings();
-    
-    // ✅ FIXED: Directly uses exactly what you typed in the Admin panel
     const wins = settings.winRateMin !== undefined ? settings.winRateMin : 40;
     const total = settings.winRateTotal !== undefined ? settings.winRateTotal : 45;
-    
-    // Prevent division by zero if total is somehow 0
-    const safeTotal = total > 0 ? total : 1; 
+    const safeTotal = total > 0 ? total : 1;
     const losses = safeTotal - wins;
     const pct = Math.round((wins / safeTotal) * 100);
-    
     return { wins, losses, pct };
   }
-  
-  
-
-
 
   let dailyWins, dailyLosses, winRate;
-(async function initWinRate(){
-  const record = await dailyRecord();
-  dailyWins = record.wins;
-  dailyLosses = record.losses;
-  winRate = record.pct;
-  applyWinRate();
-})();
+  (async function initWinRate(){
+    const record = await dailyRecord();
+    dailyWins = record.wins;
+    dailyLosses = record.losses;
+    winRate = record.pct;
+    applyWinRate();
+  })();
 
-function applyWinRate(){
-  ['winRateHeader', 'winRateHero', 'winRateVip', 'winRateModal', 'winRatePopover'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.textContent = winRate;
-  });
-  const recordHero = document.getElementById('recordHero');
-  if(recordHero) recordHero.textContent = `${dailyWins}–${dailyLosses}`;
-  ['Home', 'Free', 'Vip'].forEach(suffix => {
-    const winEl = document.getElementById(`recordWin${suffix}`);
-    const lossEl = document.getElementById(`recordLoss${suffix}`);
-    if(winEl) winEl.textContent = dailyWins;
-    if(lossEl) lossEl.textContent = dailyLosses;
-  });
-}
+  function applyWinRate(){
+    ['winRateHeader', 'winRateHero', 'winRateVip', 'winRateModal', 'winRatePopover'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.textContent = winRate;
+    });
+    const recordHero = document.getElementById('recordHero');
+    if(recordHero) recordHero.textContent = `${dailyWins}–${dailyLosses}`;
+    ['Home', 'Free', 'Vip'].forEach(suffix => {
+      const winEl = document.getElementById(`recordWin${suffix}`);
+      const lossEl = document.getElementById(`recordLoss${suffix}`);
+      if(winEl) winEl.textContent = dailyWins;
+      if(lossEl) lossEl.textContent = dailyLosses;
+    });
+  }
 
-
-  
-
-  // Tab navigation
   const tabs = document.querySelectorAll('.tab');
   const navLinks = document.querySelectorAll('.nav-link');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -1759,10 +1148,8 @@ function applyWinRate(){
     mobileMenu.classList.remove('open');
     hamburgerBtn.setAttribute('aria-expanded', 'false');
     window.scrollTo({ top:0, behavior:'auto' });
-    if(pushHistory){
-      if(history.state?.tab !== id){
-        history.pushState({ tab: id }, '', `#${id}`);
-      }
+    if(pushHistory && history.state?.tab !== id){
+      history.pushState({ tab: id }, '', `#${id}`);
     }
   }
 
@@ -1802,7 +1189,6 @@ function applyWinRate(){
     document.getElementById('fabMain').setAttribute('aria-expanded', open);
   });
 
-  // VIP modal
   const vipModalOverlay = document.getElementById('vipModalOverlay');
   const vipModalClose = document.getElementById('vipModalClose');
   function openVipModal(){
@@ -1824,7 +1210,6 @@ function applyWinRate(){
   vipModalOverlay.addEventListener('click', e => { if(e.target === vipModalOverlay) closeVipModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeVipModal(); closeStatPopover(); } });
 
-  // Win-rate popover
   const statTrigger = document.getElementById('statTrigger');
   const statPopover = document.getElementById('statPopover');
   function closeStatPopover(){
@@ -1840,7 +1225,6 @@ function applyWinRate(){
     if(!statPopover.contains(e.target) && e.target !== statTrigger) closeStatPopover();
   });
 
-  // Join VIP story
   const STORY_DURATION = 5000;
   const storyOverlay = document.getElementById('storyOverlay');
   const storySlidesWrap = document.getElementById('storySlides');
@@ -1918,13 +1302,10 @@ function applyWinRate(){
     el.addEventListener('click', e => { e.preventDefault(); openStory(); });
   });
 
-  // Match card HTML
   function matchCardHTML(m, showResult){
     const resultHTML = showResult
       ? `<span class="result-pill">${m.score} ${m.result === 'win' ? '<span class="icon-win">&#10003;</span>' : '<span class="icon-loss">&#10007;</span>'}</span><span class="odds" style="margin-left:8px;"><small>odds </small>${m.odds}</span>`
       : `<span class="odds"><small>odds </small>${m.odds}</span>`;
-      
-      
     const homeBadge = m.homeLogo ? `<img class="team-badge" src="${m.homeLogo}" alt="${m.home} badge" loading="lazy">` : '';
     const awayBadge = m.awayLogo ? `<img class="team-badge" src="${m.awayLogo}" alt="${m.away} badge" loading="lazy">` : '';
     return `
@@ -1963,10 +1344,11 @@ function applyWinRate(){
   }
   window.SureTipsRender.getLiveDaysAgo = getLiveDaysAgo;
 
- // VIP results (live-fetched, falls back to hardcoded VIP_HISTORY_FALLBACK)
+  // VIP results (live-fetched, falls back to hardcoded VIP_HISTORY_FALLBACK)
   (async function renderVipResults(){
     const rawVip = await fetchWorkerBucket('vip', VIP_HISTORY_FALLBACK);
-    const VIP_HISTORY = rawVip.map(m => ({ ...m, daysAgo: getLiveDaysAgo(m) }));
+    const list = Array.isArray(rawVip) ? rawVip : VIP_HISTORY_FALLBACK;
+    const VIP_HISTORY = list.map(m => ({ ...m, daysAgo: getLiveDaysAgo(m) }));
 
     let lastDate = null, vipHTML = '';
     VIP_HISTORY.forEach(m => {
@@ -1976,18 +1358,16 @@ function applyWinRate(){
     });
     document.getElementById('vipResults').innerHTML = vipHTML;
 
-    // Ticker
     const tickerItems = VIP_HISTORY.map(m =>
       `<span class="chip">${m.home} v ${m.away} <span class="${m.result === 'win' ? 'win' : 'loss'}">${m.result === 'win' ? '&#10003;' : '&#10007;'} ${m.score}</span></span>`
     ).join('');
     document.getElementById('tickerTrack').innerHTML = tickerItems + tickerItems;
   })();
-  
+
   const today = new Date();
   document.getElementById('todayDate').textContent = today.toLocaleDateString(undefined, { day:'2-digit', month:'short' });
   document.getElementById('freeDateHeading').textContent = "TODAY · " + today.toLocaleDateString(undefined, { day:'2-digit', month:'short', year:'numeric' });
 
-  // Stars HTML helper
   function starsHTML(rating){
     const full = Math.max(0, Math.min(5, Math.round(rating || 0)));
     let out = '';
@@ -2016,10 +1396,6 @@ function applyWinRate(){
       </div>`;
   }
 
-  // ==================== DYNAMIC TESTIMONIALS ====================
-  const REVIEWS_BIN_ID = "6a6b2ae2f5f4af5e29d5215a";
-const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/latest`;
-  const SHOWN_INDICES_KEY = "suretips_shown_indices";
   const DISPLAY_COUNT = 5;
   const REVIEWS_CACHE_KEY = "suretips_reviews_cache";
 
@@ -2030,16 +1406,7 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
     return Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
   }
 
-  // Same week number that decides which 5 reviews are shown (see
-  // selectWeeklyTestimonials below) doubles as the cache key. That means
-  // the cache and the rotation always change on the exact same boundary —
-  // there's no separate "cache expiry" to drift out of sync with "rotation
-  // day". One browser only ever hits JSONBin once per calendar week; every
-  // page load in between reuses the cached list, which is safe because the
-  // rotation would pick the same 5 reviews out of it anyway.
-  function currentWeekKey(){
-    return `${new Date().getFullYear()}-${getWeekNumber()}`;
-  }
+  function currentWeekKey(){ return `${new Date().getFullYear()}-${getWeekNumber()}`; }
 
   function shuffleWithSeed(arr, seed){
     const shuffled = [...arr];
@@ -2053,47 +1420,43 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
   }
 
   async function loadTestimonials(){
-  const weekKey = currentWeekKey();
-  try{
-    const cached = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || "null");
-    if(cached && cached.weekKey === weekKey && Array.isArray(cached.data) && cached.data.length){
-      return cached.data;
+    const weekKey = currentWeekKey();
+    try{
+      const cached = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || "null");
+      if(cached && cached.weekKey === weekKey && Array.isArray(cached.data) && cached.data.length){
+        return cached.data;
+      }
+    }catch(e){}
+
+    try{
+      const res = await fetch(`${WORKER_URL}?bucket=reviews`);
+      if(!res.ok) throw new Error("Failed to fetch reviews");
+      const data = await res.json();
+      const reviewsArray = Array.isArray(data) ? data : [];
+      try{ localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify({ weekKey, data: reviewsArray })); }catch(e){}
+      return reviewsArray;
+    }catch(e){
+      console.warn("Could not load reviews, using fallback", e);
+      return [];
     }
-  }catch(e){ /* ignore unreadable cache, fall through to fetch */ }
-
-  try{
-    const res = await fetch(`${WORKER_URL}?bucket=reviews`);
-    if(!res.ok) throw new Error("Failed to fetch reviews");
-    const data = await res.json();
-    const reviewsArray = Array.isArray(data) ? data : [];
-    try{ localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify({ weekKey, data: reviewsArray })); }catch(e){ /* storage unavailable, skip caching */ }
-    return reviewsArray;
-  }catch(e){
-    console.warn("Could not load reviews, using fallback", e);
-    return [];
   }
-}
-
 
   function selectWeeklyTestimonials(allReviews){
-  const currentWeek = getWeekNumber();
-  const shuffled = shuffleWithSeed(allReviews.map((_, i) => i), currentWeek);
-  const batchIndex = (Math.floor(currentWeek / 1)) % Math.ceil(allReviews.length / DISPLAY_COUNT);
-  const start = (batchIndex * DISPLAY_COUNT) % allReviews.length;
-  const selected = [];
-  for(let i = 0; i < DISPLAY_COUNT; i++){
-    selected.push(shuffled[(start + i) % allReviews.length]);
+    const currentWeek = getWeekNumber();
+    const shuffled = shuffleWithSeed(allReviews.map((_, i) => i), currentWeek);
+    const batchIndex = currentWeek % Math.ceil(allReviews.length / DISPLAY_COUNT);
+    const start = (batchIndex * DISPLAY_COUNT) % allReviews.length;
+    const selected = [];
+    for(let i = 0; i < DISPLAY_COUNT; i++){
+      selected.push(shuffled[(start + i) % allReviews.length]);
+    }
+    return selected.map(i => allReviews[i]);
   }
-  return selected.map(i => allReviews[i]);
-}
-
 
   function renderCarousel(testimonials){
     const carouselEl = document.getElementById('spotCarousel');
     const dotsEl = document.getElementById('spotDots');
-    
     if(!carouselEl || !dotsEl) return;
-    
     carouselEl.innerHTML = testimonials.map(testimonialSlideHTML).join('');
     dotsEl.innerHTML = testimonials.map((_, i) => `<button data-slide="${i}" aria-label="Show review ${i+1}"></button>`).join('');
 
@@ -2101,16 +1464,8 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
     if(avatarProofEl){
       const MEMBER_COUNT = 500;
       const shown = testimonials.slice(0, 5);
-      const stackHTML = shown.map(t => {
-        const src = t.avatar ? t.avatar : initialsAvatar(t.name);
-        return `<img src="${src}" alt="" loading="lazy">`;
-      }).join('');
-      avatarProofEl.innerHTML = `
-        <div class="avatar-proof-stack">
-          ${stackHTML}
-          <span class="avatar-proof-more">+${MEMBER_COUNT - shown.length}</span>
-        </div>
-      `;
+      const stackHTML = shown.map(t => `<img src="${t.avatar ? t.avatar : initialsAvatar(t.name)}" alt="" loading="lazy">`).join('');
+      avatarProofEl.innerHTML = `<div class="avatar-proof-stack">${stackHTML}<span class="avatar-proof-more">+${MEMBER_COUNT - shown.length}</span></div>`;
     }
 
     const slides = carouselEl.querySelectorAll('.spot-slide');
@@ -2155,7 +1510,6 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
     });
   }
 
-  // Initialize testimonials
   (async function initTestimonials(){
     const allReviews = await loadTestimonials();
     let testimonials;
@@ -2172,32 +1526,22 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
     }
     renderCarousel(testimonials);
   })();
-
 })();
-
 </script>
 <script>
-/* ============================================================
-   ASYNC RENDER — featured/free match picks, which depend on
-   the live TheSportsDB fetch for logos/kickoff.
-   ============================================================ */
 (async function(){
-
   const matchCardHTML = window.SureTipsRender.matchCardHTML;
-
-  
-  
-  const rawFree = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
   const getLiveDaysAgo = window.SureTipsRender.getLiveDaysAgo;
-  const FREE_PICKS = rawFree.map(p => (
+
+  const rawFree = await fetchWorkerBucket('free', FREE_PICKS_FALLBACK);
+  const freeList = Array.isArray(rawFree) ? rawFree : FREE_PICKS_FALLBACK;
+  const FREE_PICKS = freeList.map(p => (
     p.date ? { ...p, daysAgo: Math.max(1, getLiveDaysAgo(p)) } : p
   ));
-  
+
   const todayPicks = FREE_PICKS.filter(p => p.daysAgo === 0);
   const pastPicks = FREE_PICKS.filter(p => p.daysAgo > 0);
-  
-  
-  
+
   const todayLive = todayPicks.map(p => ({
     league: p.league || "League TBD",
     home: p.team,
@@ -2208,16 +1552,10 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
     pick: p.pick,
     odds: p.odds
   }));
-  
-  
 
-  // Home — featured matches (today's free picks, live-resolved)
   document.getElementById('featuredMatches').innerHTML = todayLive.map(m => matchCardHTML(m, false)).join('');
-
-  // Free predictions — today's live picks (same cards as the home page)
   document.getElementById('freeMatches').innerHTML = todayLive.map(m => matchCardHTML(m, false)).join('');
 
-  // Free predictions — last 2 days of settled results, grouped by date like VIP Results
   const daysAgoToDate = window.SureTipsRender.daysAgoToDate;
   let lastFreeDate = null, freeHistoryHTML = '';
   pastPicks.forEach(m => {
@@ -2227,51 +1565,43 @@ const TESTIMONIALS_RAW_URL = `https://api.jsonbin.io/v3/b/${REVIEWS_BIN_ID}/late
   });
   document.getElementById('freeHistory').innerHTML = freeHistoryHTML;
 
-  // Popular leagues — 3 upcoming fixtures per league, schedule only
-  // Popular leagues — upcoming fixtures via RapidAPI
-// Popular leagues — from GitHub fixtures JSON
-const leaguesEl = document.getElementById('popularLeagues');
-leaguesEl.innerHTML = POPULAR_LEAGUES.map(lg => `
-  <div class="league-block">
-    <div class="league-block-head">${lg.name}</div>
-    <div class="league-fixture-list" id="league-${lg.id}">
-      <p class="league-fixture-loading">Loading fixtures…</p>
-    </div>
-  </div>
-`).join('');
-
-await Promise.all(POPULAR_LEAGUES.map(async lg => {
-  const listEl = document.getElementById(`league-${lg.id}`);
-  const fixtures = await window.SureTipsData.fetchLeagueFixtures(lg.id);
-  if(fixtures === null){
-    listEl.innerHTML = `<p class="league-fixture-empty">Fixtures unavailable right now.</p>`;
-    return;
-  }
-  if(fixtures.length === 0){
-    listEl.innerHTML = `<p class="league-fixture-empty">No upcoming fixtures listed.</p>`;
-    return;
-  }
-  listEl.innerHTML = fixtures.map(f => `
-    <div class="league-fixture-row">
-      <span class="lf-teams">
-        <img class="lf-badge" src="${f.homeLogo}" alt="" loading="lazy" onerror="this.style.display='none'">
-        <strong class="lf-club-name">${f.home}</strong>
-        <span>vs</span>
-        <img class="lf-badge" src="${f.awayLogo}" alt="" loading="lazy" onerror="this.style.display='none'">
-        <span class="lf-club-name">${f.away}</span>
-      </span>
-      <span class="lf-when"><span class="lf-time">${f.timeLabel}</span>${f.dateLabel}</span>
+  const leaguesEl = document.getElementById('popularLeagues');
+  leaguesEl.innerHTML = POPULAR_LEAGUES.map(lg => `
+    <div class="league-block">
+      <div class="league-block-head">${lg.name}</div>
+      <div class="league-fixture-list" id="league-${lg.id}">
+        <p class="league-fixture-loading">Loading fixtures…</p>
+      </div>
     </div>
   `).join('');
-}));
 
-
+  await Promise.all(POPULAR_LEAGUES.map(async lg => {
+    const listEl = document.getElementById(`league-${lg.id}`);
+    const fixtures = await window.SureTipsData.fetchLeagueFixtures(lg.id);
+    if(fixtures === null){
+      listEl.innerHTML = `<p class="league-fixture-empty">Fixtures unavailable right now.</p>`;
+      return;
+    }
+    if(fixtures.length === 0){
+      listEl.innerHTML = `<p class="league-fixture-empty">No upcoming fixtures listed.</p>`;
+      return;
+    }
+    listEl.innerHTML = fixtures.map(f => `
+      <div class="league-fixture-row">
+        <span class="lf-teams">
+          <img class="lf-badge" src="${f.homeLogo}" alt="" loading="lazy" onerror="this.style.display='none'">
+          <strong class="lf-club-name">${f.home}</strong>
+          <span>vs</span>
+          <img class="lf-badge" src="${f.awayLogo}" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="lf-club-name">${f.away}</span>
+        </span>
+        <span class="lf-when"><span class="lf-time">${f.timeLabel}</span>${f.dateLabel}</span>
+      </div>
+    `).join('');
+  }));
 })();
 </script>
 <script>
-/* ============================================================
-   LIVE SOCIAL LINKS — reads from Cloudflare Worker
-   ============================================================ */
 (function(){
   function applyLinks(map){
     if(!map) return;
@@ -2299,11 +1629,12 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
       const data = await res.json();
       try{ sessionStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data })); }catch(e){}
       applyLinks(data);
-    }catch(e){ /* silently fail, leave existing hrefs as-is */ }
+    }catch(e){}
   })();
 })();
 </script>
-<!-- ============================= COOKIE CONSENT ============================= -->
+
+  <!-- ============================= COOKIE CONSENT ============================= -->
   <div class="cookie-overlay" id="cookieOverlay">
     <div class="cookie-sheet" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
       <h3 id="cookieTitle" class="cookie-title">🍪 Cookies & analytics</h3>
@@ -2314,31 +1645,23 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
       </div>
     </div>
   </div>
-  
-  
-  
+
   <!-- ============================= VIP OFFER MODAL ============================= -->
-<div class="vip-offer-overlay" id="vipOfferOverlay">
-  <div class="vip-offer-box">
-    <h2 id="vipOfferHeadline">Special VIP Offer</h2>
-    <p id="vipOfferBodyText">
-      Enjoy a <span class="vip-offer-highlight">50% discount</span> on our VIP subscription. 
-      Join our winning community today and gain access to premium insights and exclusive tips.
-    </p>
-    <div class="vip-offer-btns">
-      <a href="#" id="vipOfferSubscribeBtn" class="vip-offer-btn subscribe" target="_blank" rel="noopener">Subscribe</a>
-      <button type="button" id="vipOfferSkipBtn" class="vip-offer-btn skip">Skip</button>
+  <div class="vip-offer-overlay" id="vipOfferOverlay">
+    <div class="vip-offer-box">
+      <h2 id="vipOfferHeadline">Special VIP Offer</h2>
+      <p id="vipOfferBodyText">
+        Enjoy a <span class="vip-offer-highlight">50% discount</span> on our VIP subscription.
+        Join our winning community today and gain access to premium insights and exclusive tips.
+      </p>
+      <div class="vip-offer-btns">
+        <a href="#" id="vipOfferSubscribeBtn" class="vip-offer-btn subscribe" target="_blank" rel="noopener">Subscribe</a>
+        <button type="button" id="vipOfferSkipBtn" class="vip-offer-btn skip">Skip</button>
+      </div>
     </div>
   </div>
-</div>
 
-
-
-  <script>
-/* ============================================================
-   COOKIE CONSENT — shows once per visitor, remembers the choice
-   in localStorage so it never shows again after a decision is made.
-   ============================================================ */
+<script>
 (function(){
   const CONSENT_KEY = "suretips_cookie_consent";
   const overlay = document.getElementById('cookieOverlay');
@@ -2348,43 +1671,24 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
   function hasStoredChoice(){
     try{
       return localStorage.getItem(CONSENT_KEY) === "accepted" || localStorage.getItem(CONSENT_KEY) === "declined";
-    }catch(e){
-      return true; // storage unavailable — don't keep prompting
-    }
+    }catch(e){ return true; }
   }
-
   function storeChoice(choice){
-    try{ localStorage.setItem(CONSENT_KEY, choice); }catch(e){ /* storage unavailable, skip persisting */ }
+    try{ localStorage.setItem(CONSENT_KEY, choice); }catch(e){}
   }
-
   function closeCookieModal(){
     overlay.classList.remove('open');
-    // Wait for the sheet's slide-down transition to finish before
-    // restoring scroll — removing 'open' immediately still animates
-    // the sheet, but this keeps things tidy if you add cleanup later.
-    setTimeout(() => {
-      document.body.style.overflow = '';
-    }, 300); // matches .cookie-sheet's 0.3s transition
+    setTimeout(() => { document.body.style.overflow = ''; }, 300);
   }
 
   if(!hasStoredChoice()){
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-
-  acceptBtn.addEventListener('click', () => {
-    storeChoice("accepted");
-    closeCookieModal();
-  });
-  declineBtn.addEventListener('click', () => {
-    storeChoice("declined");
-    closeCookieModal();
-  });
+  acceptBtn.addEventListener('click', () => { storeChoice("accepted"); closeCookieModal(); });
+  declineBtn.addEventListener('click', () => { storeChoice("declined"); closeCookieModal(); });
 })();
 
-
-
-// ============================= VIP OFFER MODAL =============================
 (function(){
   async function initVipOffer(){
     let settings = null;
@@ -2397,17 +1701,13 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
     const offer = settings && settings.vipOffer;
     if(!offer || offer.enabled !== true) return;
 
-    // Populate modal
     document.getElementById('vipOfferHeadline').textContent = offer.headline || "Special VIP Offer";
     document.getElementById('vipOfferBodyText').innerHTML = (offer.bodyText || "").replace(/\*\*(.*?)\*\*/g, '<span class="vip-offer-highlight">$1</span>');
     document.getElementById('vipOfferSubscribeBtn').textContent = offer.subscribeLabel || "Subscribe";
     document.getElementById('vipOfferSubscribeBtn').href = offer.subscribeLink || "#";
     document.getElementById('vipOfferSkipBtn').textContent = offer.skipLabel || "Skip";
-
-    // Show modal
     document.getElementById('vipOfferOverlay').classList.add('open');
 
-    // Close handlers
     function closeModal(){ document.getElementById('vipOfferOverlay').classList.remove('open'); }
     document.getElementById('vipOfferSkipBtn').addEventListener('click', closeModal);
     document.getElementById('vipOfferSubscribeBtn').addEventListener('click', closeModal);
@@ -2420,9 +1720,7 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
     initVipOffer();
   }
 })();
-
 </script>
-</body>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2433,4 +1731,5 @@ await Promise.all(POPULAR_LEAGUES.map(async lg => {
   "image": "https://suretipsplus.com/favicon.ico"
 }
 </script>
+</body>
 </html>
